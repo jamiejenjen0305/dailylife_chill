@@ -941,14 +941,14 @@
       background-color: var(--warm-orange);
     }
 
-    /* 底部操作區 */
+    /* 底部操作區：每日珍藏提示 + 我的拾光收藏入口 */
     .footer-actions {
       margin-top: 10px;
       margin-bottom: 4px;
       display: none;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .footer-actions.visible {
@@ -956,37 +956,679 @@
       animation: sectionStaggerIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 1.35s backwards;
     }
 
-    .redraw-btn {
+    .collection-btn {
       background: var(--bg-card);
-      border: 1px solid rgba(43, 38, 35, 0.2);
+      border: 1px solid rgba(217, 107, 39, 0.32);
       color: var(--ink-primary);
       padding: 8px 20px;
       border-radius: 999px;
       font-family: 'Noto Serif TC', serif;
       font-size: 12.5px;
       font-weight: 600;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       box-shadow: 0 4px 14px rgba(43, 38, 35, 0.05);
       transition: all 0.25s ease;
     }
 
-    .redraw-btn:hover {
+    .collection-btn:hover {
       background: #F3EDE2;
       border-color: var(--warm-orange);
       color: var(--warm-orange);
       transform: translateY(-1px);
     }
 
-    .redraw-btn svg {
-      width: 13px;
-      height: 13px;
-      stroke: currentColor;
+    .collection-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--warm-orange);
       fill: none;
       stroke-width: 1.8;
+    }
+
+    .collection-count-badge {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--warm-orange);
+      background: var(--warm-orange-soft);
+      padding: 1px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+    }
+
+    .daily-hint-note {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+    }
+
+    /* 待機畫面右上角也可開啟收藏冊 */
+    .top-collection-link {
+      background: transparent;
+      border: 1px solid rgba(43, 38, 35, 0.16);
+      color: var(--ink-secondary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: 'Noto Serif TC', serif;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .top-collection-link:hover {
+      border-color: var(--warm-orange);
+      color: var(--warm-orange);
+    }
+
+    /* ==================== 我的拾光收藏圖鑑彈窗 ==================== */
+    .collection-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 38, 35, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px 12px calc(16px + env(safe-area-inset-bottom, 0px));
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    @media (min-width: 480px) {
+      .collection-modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .collection-modal-backdrop.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .collection-modal {
+      width: 100%;
+      max-width: 420px;
+      max-height: 82vh;
+      background: var(--bg-card);
+      border: 1px solid var(--border-ink);
+      border-radius: 22px;
+      box-shadow: 0 24px 60px rgba(43, 38, 35, 0.22);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(16px);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .collection-modal-backdrop.open .collection-modal {
+      transform: translateY(0);
+    }
+
+    .collection-modal-header {
+      padding: 18px 20px 14px;
+      border-bottom: 1px dashed rgba(43, 38, 35, 0.14);
+      position: relative;
+    }
+
+    .collection-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .collection-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--ink-primary);
+    }
+
+    .collection-header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .collection-fraction {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--warm-orange);
+      letter-spacing: 0.06em;
+    }
+
+    .modal-close-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(43, 38, 35, 0.15);
+      background: #F3EDE2;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .collection-subtitle {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
+    .collection-progress-track {
+      width: 100%;
+      height: 6px;
+      background: #EAE3D6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .collection-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--warm-orange-light), var(--warm-orange));
+      border-radius: 999px;
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .collection-grid-wrap {
+      padding: 14px 16px 20px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: max-content;
+      align-content: start;
+      gap: 10px;
+    }
+
+    .album-slot {
+      width: 100%;
+      height: 98px;
+      border-radius: 12px;
+      border: 1px solid rgba(43, 38, 35, 0.1);
+      background: #EFECE6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 4px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .album-slot.unlocked {
+      background: #F7F1E5;
+      border-color: rgba(217, 107, 39, 0.28);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .album-slot.unlocked:hover {
+      transform: translateY(-2px);
+      border-color: var(--warm-orange);
+    }
+
+    .album-slot.unlocked img {
+      width: 100%;
+      height: 72px;
+      object-fit: cover;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .album-slot-caption {
+      height: 26px;
+      width: 100%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Noto Serif TC', serif;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      background: #FCF9F2;
+      letter-spacing: 0.05em;
+    }
+
+    .album-lock-icon {
+      width: 15px;
+      height: 15px;
+      stroke: var(--ink-muted);
+      fill: none;
+      stroke-width: 1.7;
+      margin-bottom: 5px;
+      opacity: 0.75;
+    }
+
+    .album-locked-text {
+      font-size: 10px;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* ==================== 美術館拍立得滑動展廳（燈箱輪播） ==================== */
+    .gallery-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 24, 21, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 70;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 0 calc(22px + env(safe-area-inset-bottom, 0px));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .gallery-lightbox.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .gallery-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+      color: #F4EFE6;
+    }
+
+    .gallery-counter {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      color: #E6DDD0;
+    }
+
+    .gallery-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 239, 230, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #F4EFE6;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 橫向滑動軌道：中央完整呈現，左右微露鄰近畫框 */
+    .gallery-stage-wrap {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    .gallery-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 12;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 239, 230, 0.28);
+      background: rgba(43, 38, 35, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #F4EFE6;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .gallery-nav-btn:hover:not(:disabled) {
+      background: var(--warm-orange);
+      border-color: var(--warm-orange);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .gallery-nav-btn:active:not(:disabled) {
+      transform: translateY(-50%) scale(0.94);
+    }
+
+    .gallery-nav-btn:disabled {
+      opacity: 0.25;
+      cursor: default;
+    }
+
+    .gallery-nav-prev {
+      left: 12px;
+    }
+
+    .gallery-nav-next {
+      right: 12px;
+    }
+
+    .gallery-nav-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .gallery-track {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      gap: 14px;
+      padding: 12px calc(50vw - 148px);
+      scrollbar-width: none;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .gallery-track.is-dragging {
+      scroll-snap-type: none;
+      scroll-behavior: auto;
+      cursor: grabbing;
+    }
+
+    .gallery-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .gallery-slide {
+      flex: 0 0 296px;
+      scroll-snap-align: center;
+      background: var(--bg-card);
+      border-radius: 18px;
+      padding: 14px 14px 18px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      transform: scale(0.92);
+      opacity: 0.62;
+    }
+
+    .gallery-slide.is-center {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    /* 尚待收藏透明佔位畫框 */
+    .gallery-slide.is-placeholder {
+      background: rgba(252, 249, 242, 0.06);
+      border: 1px dashed rgba(244, 239, 230, 0.28);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 416px;
+    }
+
+    .gallery-slide.is-placeholder.is-center {
+      background: rgba(252, 249, 242, 0.09);
+      border-color: rgba(244, 239, 230, 0.42);
+    }
+
+    .gallery-placeholder-frame {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      border: 1px dashed rgba(244, 239, 230, 0.2);
+      background: rgba(255, 255, 255, 0.03);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 13px;
+    }
+
+    .gallery-placeholder-icon {
+      width: 24px;
+      height: 24px;
+      stroke: rgba(244, 239, 230, 0.36);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .gallery-placeholder-label {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      padding-left: 0.22em;
+      color: rgba(244, 239, 230, 0.46);
+    }
+
+    .gallery-placeholder-sub {
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      color: rgba(244, 239, 230, 0.32);
+    }
+
+    .gallery-placeholder-footer {
+      padding: 6px 2px 4px;
+      text-align: center;
+    }
+
+    .gallery-placeholder-quote {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 12.5px;
+      letter-spacing: 0.1em;
+      color: rgba(244, 239, 230, 0.36);
+      line-height: 1.7;
+    }
+
+    .gallery-slide-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .gallery-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .gallery-slide-img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #EAE3D6;
+      margin-bottom: 13px;
+      border: 1px solid rgba(43, 38, 35, 0.08);
+    }
+
+    .gallery-slide-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-slide-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+
+    .gallery-slide-lot {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--warm-orange);
+      letter-spacing: 0.12em;
+    }
+
+    .gallery-slide-fortune {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--warm-orange-deep);
+      letter-spacing: 0.1em;
+    }
+
+    .gallery-slide-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .gallery-slide-text {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .gallery-bottom-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 0 20px;
+    }
+
+    .gallery-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .gallery-step-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #F4EFE6;
+      border: 1px solid rgba(244, 239, 230, 0.26);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-family: 'Noto Serif TC', serif;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .gallery-step-btn:hover:not(:disabled) {
+      background: rgba(217, 107, 39, 0.85);
+      border-color: var(--warm-orange);
+    }
+
+    .gallery-step-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    .gallery-swipe-hint {
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      color: rgba(244, 239, 230, 0.65);
+    }
+
+    .gallery-listen-btn {
+      background: linear-gradient(135deg, var(--warm-orange) 0%, var(--warm-orange-deep) 100%);
+      color: #FCF9F2;
+      border: none;
+      padding: 9px 22px;
+      border-radius: 999px;
+      font-family: 'Noto Serif TC', serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* 隱藏測試重置確認浮層 */
+    .reset-toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: var(--ink-primary);
+      color: #FCF9F2;
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      box-shadow: 0 12px 30px rgba(43, 38, 35, 0.25);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .reset-toast.show {
+      display: flex;
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .reset-toast-btn {
+      background: var(--warm-orange);
+      color: #FCF9F2;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .reset-toast-cancel {
+      background: transparent;
+      color: #D4CCC2;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      cursor: pointer;
     }
 
     .error-banner {
@@ -1004,8 +1646,11 @@
 <body>
   <div class="container">
     <div class="top-bar">
-      <span class="brand-tag"><span class="brand-dot"></span>今日拾光 · DAILY LOT</span>
-      <span>NFC EDITION</span>
+      <span class="brand-tag" id="secretBrandTrigger"><span class="brand-dot"></span>今日拾光 · DAILY LOT</span>
+      <button class="top-collection-link" id="topCollectionBtn" type="button">
+        <span>拾光收藏</span>
+        <span id="topCollectionCount">0 / 4</span>
+      </button>
     </div>
 
     <!-- 第一階段：精緻搖籤筒舞台 -->
@@ -1185,11 +1830,65 @@
     </main>
 
     <div class="footer-actions" id="footerActions">
-      <button class="redraw-btn" id="redrawBtn" type="button">
-        <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
-        <span>再求一籤</span>
+      <button class="collection-btn" id="openCollectionBtn" type="button">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>我的拾光收藏</span>
+        <span class="collection-count-badge" id="footerCollectionCount">1 / 4</span>
+      </button>
+      <span class="daily-hint-note" id="dailyHintNote">今日拾光已珍藏 · 明日再來抽取新籤</span>
+    </div>
+  </div>
+
+  <!-- 我的拾光收藏圖鑑彈窗 -->
+  <div class="collection-modal-backdrop" id="collectionBackdrop" aria-hidden="true">
+    <div class="collection-modal" role="dialog" aria-label="我的拾光收藏">
+      <div class="collection-modal-header">
+        <div class="collection-title-row">
+          <h3 class="collection-title">我的拾光收藏</h3>
+          <div class="collection-header-right">
+            <span class="collection-fraction" id="modalFractionText">0 / 4</span>
+            <button class="modal-close-btn" id="closeCollectionBtn" type="button" aria-label="關閉收藏冊">✕</button>
+          </div>
+        </div>
+        <p class="collection-subtitle">每一次相遇，都是生活的小美好。</p>
+        <div class="collection-progress-track">
+          <div class="collection-progress-fill" id="modalProgressFill"></div>
+        </div>
+      </div>
+      <div class="collection-grid-wrap" id="collectionGrid"></div>
+    </div>
+  </div>
+
+  <!-- 美術館拍立得滑動展廳彈窗 -->
+  <div class="gallery-lightbox" id="galleryLightbox" aria-hidden="true">
+    <div class="gallery-top-bar">
+      <span class="gallery-counter" id="galleryCounter">拾光展廳 · 1 / 1</span>
+      <button class="gallery-close-btn" id="closeGalleryBtn" type="button" aria-label="返回收藏總覽">✕</button>
+    </div>
+    <div class="gallery-stage-wrap">
+      <button class="gallery-nav-btn gallery-nav-prev" id="galleryPrevBtn" type="button" aria-label="上一張插畫">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="gallery-track" id="galleryTrack"></div>
+      <button class="gallery-nav-btn gallery-nav-next" id="galleryNextBtn" type="button" aria-label="下一張插畫">
+        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
       </button>
     </div>
+    <div class="gallery-bottom-bar">
+      <span class="gallery-swipe-hint">← 滑動、拖曳或點擊按鈕切換插畫 →</span>
+      <div class="gallery-controls-row">
+        <button class="gallery-step-btn" id="galleryStepPrevBtn" type="button">← 上一張</button>
+        <button class="gallery-listen-btn" id="galleryListenBtn" type="button">聆聽這支籤的旋律</button>
+        <button class="gallery-step-btn" id="galleryStepNextBtn" type="button">下一張 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 隱藏測試重置提示條（連點左上角「今日拾光 · DAILY LOT」5下觸發） -->
+  <div class="reset-toast" id="resetToast">
+    <span>測試模式：要重置今日抽籤狀態嗎？</span>
+    <button class="reset-toast-btn" id="confirmResetBtn" type="button">重置今日</button>
+    <button class="reset-toast-cancel" id="cancelResetBtn" type="button">取消</button>
   </div>
 
   <audio id="bgAudio" preload="auto" autoplay loop></audio>
@@ -1203,6 +1902,11 @@
       const SHAKE_DURATION_MS = 1850;   // 搖籤筒總時長
       const FALL_HINT_DELAY_MS = 900;   // 0.9 秒切換為「吉籤即將落下…」
       const STICK_REVEAL_MS = 2650;     // 顯示「第幾籤」特寫停留時間
+
+      // localStorage 儲存鍵值
+      const STORAGE_TODAY_KEY = 'daily_lot_today_record_v1';
+      const STORAGE_COLLECTION_KEY = 'daily_lot_collection_v1';
+      const STORAGE_META_KEY = 'daily_lot_catalog_meta_v1';
 
       // 依大吉、中吉、小吉、普普設定專屬標籤語氣
       const FORTUNE_KICKER = {
@@ -1271,7 +1975,29 @@
       const audioTime = document.getElementById('audioTime');
       const waveformBarsEl = document.getElementById('waveformBars');
       const footerActions = document.getElementById('footerActions');
-      const redrawBtn = document.getElementById('redrawBtn');
+      const openCollectionBtn = document.getElementById('openCollectionBtn');
+      const topCollectionBtn = document.getElementById('topCollectionBtn');
+      const topCollectionCount = document.getElementById('topCollectionCount');
+      const footerCollectionCount = document.getElementById('footerCollectionCount');
+      const dailyHintNote = document.getElementById('dailyHintNote');
+      const collectionBackdrop = document.getElementById('collectionBackdrop');
+      const closeCollectionBtn = document.getElementById('closeCollectionBtn');
+      const modalFractionText = document.getElementById('modalFractionText');
+      const modalProgressFill = document.getElementById('modalProgressFill');
+      const collectionGrid = document.getElementById('collectionGrid');
+      const galleryLightbox = document.getElementById('galleryLightbox');
+      const galleryCounter = document.getElementById('galleryCounter');
+      const closeGalleryBtn = document.getElementById('closeGalleryBtn');
+      const galleryPrevBtn = document.getElementById('galleryPrevBtn');
+      const galleryNextBtn = document.getElementById('galleryNextBtn');
+      const galleryStepPrevBtn = document.getElementById('galleryStepPrevBtn');
+      const galleryStepNextBtn = document.getElementById('galleryStepNextBtn');
+      const galleryTrack = document.getElementById('galleryTrack');
+      const galleryListenBtn = document.getElementById('galleryListenBtn');
+      const secretBrandTrigger = document.getElementById('secretBrandTrigger');
+      const resetToast = document.getElementById('resetToast');
+      const confirmResetBtn = document.getElementById('confirmResetBtn');
+      const cancelResetBtn = document.getElementById('cancelResetBtn');
       const errorBanner = document.getElementById('errorBanner');
       const audio = document.getElementById('bgAudio');
 
@@ -1282,6 +2008,486 @@
       let wavePhase = 0;
       let stageTimers = [];
       let sfxCtx = null;
+      let todayStr = '';
+
+      // ==================== 每日一籤與插畫收藏本地儲存管理 ====================
+      function getTodayDateString() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+      }
+
+      todayStr = getTodayDateString();
+
+      function loadCollectionMap() {
+        try {
+          const raw = localStorage.getItem(STORAGE_COLLECTION_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveCollectionMap(map) {
+        try {
+          localStorage.setItem(STORAGE_COLLECTION_KEY, JSON.stringify(map));
+        } catch (e) {}
+      }
+
+      function loadCatalogMeta() {
+        const defaultTotal = isApiConfigured() ? 0 : PREVIEW_CARDS.length;
+        const defaultIds = isApiConfigured() ? [] : PREVIEW_CARDS.map(function(c) { return c.day; });
+        try {
+          const raw = localStorage.getItem(STORAGE_META_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.total > 0) return parsed;
+          }
+        } catch (e) {}
+        return { total: defaultTotal, catalogIds: defaultIds };
+      }
+
+      function saveCatalogMeta(total, catalogIds) {
+        if (!total || total <= 0) return;
+        try {
+          localStorage.setItem(STORAGE_META_KEY, JSON.stringify({
+            total: total,
+            catalogIds: Array.isArray(catalogIds) ? catalogIds : []
+          }));
+        } catch (e) {}
+      }
+
+      function loadTodayDraw() {
+        try {
+          const raw = localStorage.getItem(STORAGE_TODAY_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.date === todayStr && parsed.card) {
+            return parsed.card;
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      function saveTodayDraw(cardData) {
+        if (!cardData || cardData.error) return;
+        const resolvedFortune = resolveFortune(cardData.fortune);
+        const normalizedCard = Object.assign({}, cardData, { fortune: resolvedFortune });
+
+        try {
+          localStorage.setItem(STORAGE_TODAY_KEY, JSON.stringify({
+            date: todayStr,
+            card: normalizedCard
+          }));
+        } catch (e) {}
+
+        if (normalizedCard.total) {
+          saveCatalogMeta(normalizedCard.total, normalizedCard.catalogIds);
+        }
+
+        const itemId = normalizedCard.day || normalizedCard.title;
+        if (itemId) {
+          const col = loadCollectionMap();
+          col[itemId] = {
+            id: itemId,
+            day: normalizedCard.day,
+            fortune: resolvedFortune,
+            title: normalizedCard.title,
+            text: normalizedCard.text,
+            musicUrl: normalizedCard.musicUrl,
+            imageUrl: normalizedCard.imageUrl,
+            unlockedAt: todayStr
+          };
+          saveCollectionMap(col);
+        }
+        updateCollectionCounters();
+      }
+
+      function updateCollectionCounters() {
+        const col = loadCollectionMap();
+        const unlockedCount = Object.keys(col).length;
+        const meta = loadCatalogMeta();
+        const totalCount = Math.max(unlockedCount, meta.total || (isApiConfigured() ? unlockedCount : PREVIEW_CARDS.length));
+        const label = totalCount > 0 ? (unlockedCount + ' / ' + totalCount) : String(unlockedCount);
+
+        topCollectionCount.textContent = label;
+        footerCollectionCount.textContent = label;
+        modalFractionText.textContent = label;
+
+        const pct = totalCount > 0 ? Math.min(100, Math.round((unlockedCount / totalCount) * 100)) : 0;
+        modalProgressFill.style.width = pct + '%';
+      }
+
+      // 渲染「我的拾光收藏」4 欄插畫網格
+      function renderCollectionModal() {
+        updateCollectionCounters();
+        const col = loadCollectionMap();
+        const meta = loadCatalogMeta();
+        const unlockedKeys = Object.keys(col);
+        const totalSlots = Math.max(unlockedKeys.length, meta.total || (isApiConfigured() ? unlockedKeys.length : PREVIEW_CARDS.length));
+
+        // 建立依試算表順序排列的格子清單
+        const orderedIds = [];
+        const seen = {};
+        if (meta.catalogIds && meta.catalogIds.length > 0) {
+          meta.catalogIds.forEach(function(id) {
+            if (id && !seen[id]) {
+              seen[id] = true;
+              orderedIds.push(id);
+            }
+          });
+        }
+        unlockedKeys.forEach(function(id) {
+          if (!seen[id]) {
+            seen[id] = true;
+            orderedIds.push(id);
+          }
+        });
+
+        // 整理所有已解鎖卡片陣列，供美術館橫向滑動展廳使用
+        const unlockedList = [];
+        orderedIds.forEach(function(id) {
+          if (col[id]) unlockedList.push(col[id]);
+        });
+
+        // 若尚未收集滿全部張數，補上「尚待收藏」透明畫框，讓左右視覺平衡並增添期待感
+        const remainingCount = Math.max(0, totalSlots - unlockedList.length);
+        const placeholderCount = Math.min(2, remainingCount);
+        const galleryItems = unlockedList.slice();
+        for (let p = 0; p < placeholderCount; p++) {
+          galleryItems.push({
+            isPlaceholder: true,
+            slotNumber: unlockedList.length + p + 1
+          });
+        }
+
+        collectionGrid.innerHTML = '';
+        for (let i = 0; i < totalSlots; i++) {
+          const slotId = orderedIds[i] || '';
+          const unlockedItem = slotId ? col[slotId] : null;
+          const slotEl = document.createElement('div');
+
+          if (unlockedItem) {
+            slotEl.className = 'album-slot unlocked';
+            const numMatch = String(unlockedItem.day || '').match(/(\d+)/);
+            const displayNum = numMatch ? numMatch[1].padStart(2, '0') : String(i + 1).padStart(2, '0');
+            slotEl.title = '點擊進入展廳欣賞「拾光 ' + displayNum + '」';
+
+            const img = document.createElement('img');
+            img.src = unlockedItem.imageUrl || '';
+            img.alt = '拾光 ' + displayNum;
+            img.loading = 'lazy';
+
+            const cap = document.createElement('div');
+            cap.className = 'album-slot-caption';
+            cap.textContent = '拾光 ' + displayNum;
+
+            slotEl.appendChild(img);
+            slotEl.appendChild(cap);
+
+            const targetIndex = unlockedList.indexOf(unlockedItem);
+            slotEl.addEventListener('click', function() {
+              openGalleryLightbox(galleryItems, Math.max(0, targetIndex), unlockedList.length);
+            });
+          } else {
+            slotEl.className = 'album-slot';
+            slotEl.innerHTML =
+              '<svg class="album-lock-icon" viewBox="0 0 24 24">' +
+              '<rect x="5" y="11" width="14" height="10" rx="2"/>' +
+              '<path d="M8 11V7a4 4 0 0 1 8 0v4"/>' +
+              '</svg>' +
+              '<span class="album-locked-text">未相遇</span>';
+          }
+          collectionGrid.appendChild(slotEl);
+        }
+      }
+
+      // ==================== 美術館拍立得滑動展廳邏輯 ====================
+      let currentGalleryItems = [];
+      let currentUnlockedTotal = 0;
+      let activeGalleryIndex = 0;
+
+      function updateGalleryActiveSlide() {
+        const slides = galleryTrack.querySelectorAll('.gallery-slide');
+        if (!slides.length) return;
+        const trackRect = galleryTrack.getBoundingClientRect();
+        const trackCenter = trackRect.left + trackRect.width / 2;
+
+        let closestIdx = 0;
+        let minDistance = Infinity;
+        slides.forEach(function(slide, idx) {
+          const rect = slide.getBoundingClientRect();
+          const slideCenter = rect.left + rect.width / 2;
+          const dist = Math.abs(trackCenter - slideCenter);
+          if (dist < minDistance) {
+            minDistance = dist;
+            closestIdx = idx;
+          }
+        });
+
+        activeGalleryIndex = closestIdx;
+        slides.forEach(function(slide, idx) {
+          if (idx === closestIdx) {
+            slide.classList.add('is-center');
+          } else {
+            slide.classList.remove('is-center');
+          }
+        });
+
+        const currentItem = currentGalleryItems[closestIdx];
+        if (currentItem && currentItem.isPlaceholder) {
+          galleryCounter.textContent = '拾光展廳 · 尚待收藏';
+          galleryListenBtn.textContent = '尚待解鎖此張拾光';
+          galleryListenBtn.style.opacity = '0.5';
+          galleryListenBtn.disabled = true;
+        } else {
+          galleryCounter.textContent = '拾光展廳 · ' + (closestIdx + 1) + ' / ' + currentUnlockedTotal;
+          galleryListenBtn.textContent = '聆聽這支籤的旋律';
+          galleryListenBtn.style.opacity = '1';
+          galleryListenBtn.disabled = false;
+        }
+
+        const isFirst = closestIdx <= 0;
+        const isLast = closestIdx >= currentGalleryItems.length - 1;
+        galleryPrevBtn.disabled = isFirst;
+        galleryNextBtn.disabled = isLast;
+        galleryStepPrevBtn.disabled = isFirst;
+        galleryStepNextBtn.disabled = isLast;
+      }
+
+      function scrollToGalleryIndex(targetIdx, instant) {
+        const slides = galleryTrack.querySelectorAll('.gallery-slide');
+        if (!slides.length) return;
+        const clamped = Math.max(0, Math.min(slides.length - 1, targetIdx));
+        const targetSlide = slides[clamped];
+        if (!targetSlide) return;
+
+        const targetLeft = targetSlide.offsetLeft - (galleryTrack.clientWidth - targetSlide.offsetWidth) / 2;
+        if (instant) {
+          const prevBehavior = galleryTrack.style.scrollBehavior;
+          galleryTrack.style.scrollBehavior = 'auto';
+          galleryTrack.scrollLeft = targetLeft;
+          galleryTrack.style.scrollBehavior = prevBehavior || '';
+        } else {
+          galleryTrack.scrollTo({ left: targetLeft, behavior: 'smooth' });
+        }
+      }
+
+      function openGalleryLightbox(items, startIndex, unlockedTotal) {
+        if (!items || !items.length) return;
+        currentGalleryItems = items;
+        currentUnlockedTotal = unlockedTotal || items.filter(function(it) { return !it.isPlaceholder; }).length;
+        activeGalleryIndex = startIndex || 0;
+        galleryTrack.innerHTML = '';
+
+        items.forEach(function(item, idx) {
+          const slide = document.createElement('article');
+          if (item.isPlaceholder) {
+            slide.className = 'gallery-slide is-placeholder' + (idx === activeGalleryIndex ? ' is-center' : '');
+            slide.innerHTML =
+              '<div class="gallery-slide-dots">' +
+                '<span class="gallery-dot" style="background:rgba(244,239,230,0.22);"></span>' +
+                '<span class="gallery-dot" style="background:rgba(244,239,230,0.16);"></span>' +
+                '<span class="gallery-dot" style="background:rgba(244,239,230,0.12);"></span>' +
+              '</div>' +
+              '<div class="gallery-placeholder-frame">' +
+                '<svg class="gallery-placeholder-icon" viewBox="0 0 24 24">' +
+                  '<rect x="5" y="11" width="14" height="10" rx="2"/>' +
+                  '<path d="M8 11V7a4 4 0 0 1 8 0v4"/>' +
+                '</svg>' +
+                '<span class="gallery-placeholder-label">尚待收藏</span>' +
+                '<span class="gallery-placeholder-sub">✦ 下一份日常小美好</span>' +
+              '</div>' +
+              '<div class="gallery-placeholder-footer">' +
+                '<p class="gallery-placeholder-quote">每天抽取一籤<br>慢慢填滿屬於你的拾光畫廊</p>' +
+              '</div>';
+          } else {
+            slide.className = 'gallery-slide' + (idx === activeGalleryIndex ? ' is-center' : '');
+            const lotText = toChineseLotNumber(item.day);
+
+            slide.innerHTML =
+              '<div class="gallery-slide-dots">' +
+                '<span class="gallery-dot" style="background:#D96B27;"></span>' +
+                '<span class="gallery-dot" style="background:#F39237;"></span>' +
+                '<span class="gallery-dot" style="background:#4E6151;"></span>' +
+              '</div>' +
+              '<div class="gallery-slide-img-wrap">' +
+                '<img src="' + (item.imageUrl || '') + '" alt="' + lotText + '" draggable="false" />' +
+              '</div>' +
+              '<div class="gallery-slide-meta">' +
+                '<span class="gallery-slide-lot">' + lotText + '</span>' +
+                '<span class="gallery-slide-fortune">' + (item.fortune || '大吉') + '</span>' +
+              '</div>' +
+              '<h4 class="gallery-slide-title">' + (item.title || '') + '</h4>' +
+              '<p class="gallery-slide-text">' + (item.text || '') + '</p>';
+          }
+
+          // 點擊左右露出的鄰近卡片時，也能直接平滑切換過去
+          slide.addEventListener('click', function() {
+            if (idx !== activeGalleryIndex && !isMouseDragging) {
+              scrollToGalleryIndex(idx, false);
+            }
+          });
+
+          galleryTrack.appendChild(slide);
+        });
+
+        galleryLightbox.classList.add('open');
+        galleryLightbox.setAttribute('aria-hidden', 'false');
+
+        requestAnimationFrame(function() {
+          scrollToGalleryIndex(activeGalleryIndex, true);
+          updateGalleryActiveSlide();
+        });
+      }
+
+      function closeGalleryLightbox() {
+        galleryLightbox.classList.remove('open');
+        galleryLightbox.setAttribute('aria-hidden', 'true');
+      }
+
+      // 左右箭頭按鈕點擊
+      galleryPrevBtn.addEventListener('click', function() {
+        scrollToGalleryIndex(activeGalleryIndex - 1, false);
+      });
+
+      galleryNextBtn.addEventListener('click', function() {
+        scrollToGalleryIndex(activeGalleryIndex + 1, false);
+      });
+
+      galleryStepPrevBtn.addEventListener('click', function() {
+        scrollToGalleryIndex(activeGalleryIndex - 1, false);
+      });
+
+      galleryStepNextBtn.addEventListener('click', function() {
+        scrollToGalleryIndex(activeGalleryIndex + 1, false);
+      });
+
+      // 桌機滑鼠按住拖曳滑動支援
+      let isMouseDown = false;
+      let isMouseDragging = false;
+      let dragStartX = 0;
+      let dragStartScrollLeft = 0;
+
+      galleryTrack.addEventListener('mousedown', function(e) {
+        if (e.button !== 0) return;
+        isMouseDown = true;
+        isMouseDragging = false;
+        dragStartX = e.pageX;
+        dragStartScrollLeft = galleryTrack.scrollLeft;
+        galleryTrack.classList.add('is-dragging');
+      });
+
+      window.addEventListener('mousemove', function(e) {
+        if (!isMouseDown) return;
+        const deltaX = e.pageX - dragStartX;
+        if (Math.abs(deltaX) > 4) {
+          isMouseDragging = true;
+        }
+        galleryTrack.scrollLeft = dragStartScrollLeft - deltaX;
+      });
+
+      window.addEventListener('mouseup', function() {
+        if (!isMouseDown) return;
+        isMouseDown = false;
+        galleryTrack.classList.remove('is-dragging');
+        updateGalleryActiveSlide();
+        scrollToGalleryIndex(activeGalleryIndex, false);
+        setTimeout(function() {
+          isMouseDragging = false;
+        }, 50);
+      });
+
+      // 桌機鍵盤左右方向鍵與 Esc 關閉支援
+      document.addEventListener('keydown', function(e) {
+        if (!galleryLightbox.classList.contains('open')) return;
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          scrollToGalleryIndex(activeGalleryIndex - 1, false);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          scrollToGalleryIndex(activeGalleryIndex + 1, false);
+        } else if (e.key === 'Escape') {
+          closeGalleryLightbox();
+        }
+      });
+
+      galleryTrack.addEventListener('scroll', function() {
+        requestAnimationFrame(updateGalleryActiveSlide);
+      }, { passive: true });
+
+      closeGalleryBtn.addEventListener('click', closeGalleryLightbox);
+      galleryLightbox.addEventListener('click', function(e) {
+        if (e.target === galleryLightbox) {
+          closeGalleryLightbox();
+        }
+      });
+
+      galleryListenBtn.addEventListener('click', function() {
+        const selected = currentGalleryItems[activeGalleryIndex];
+        if (!selected || selected.isPlaceholder) return;
+        closeGalleryLightbox();
+        closeCollectionModal();
+        const todaySaved = loadTodayDraw();
+        const isTodayCard = todaySaved && ((todaySaved.day || todaySaved.title) === (selected.day || selected.title));
+        dailyHintNote.textContent = isTodayCard
+          ? '今日拾光已珍藏 · 明日再來抽取新籤'
+          : '正在重溫珍藏插畫 · 明日可再抽取新籤';
+        showDirectSavedCard(selected);
+      });
+
+      function openCollectionModal() {
+        renderCollectionModal();
+        collectionBackdrop.classList.add('open');
+        collectionBackdrop.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeCollectionModal() {
+        collectionBackdrop.classList.remove('open');
+        collectionBackdrop.setAttribute('aria-hidden', 'true');
+      }
+
+      openCollectionBtn.addEventListener('click', openCollectionModal);
+      topCollectionBtn.addEventListener('click', openCollectionModal);
+      closeCollectionBtn.addEventListener('click', closeCollectionModal);
+      collectionBackdrop.addEventListener('click', function(e) {
+        if (e.target === collectionBackdrop) {
+          closeCollectionModal();
+        }
+      });
+
+      // ==================== 隱藏測試重置機關（連點左上角「今日拾光 · DAILY LOT」5下） ====================
+      let brandTapCount = 0;
+      let brandTapTimer = null;
+      secretBrandTrigger.addEventListener('click', function() {
+        brandTapCount += 1;
+        clearTimeout(brandTapTimer);
+        brandTapTimer = setTimeout(function() {
+          brandTapCount = 0;
+        }, 1800);
+
+        if (brandTapCount >= 5) {
+          brandTapCount = 0;
+          resetToast.classList.add('show');
+        }
+      });
+
+      cancelResetBtn.addEventListener('click', function() {
+        resetToast.classList.remove('show');
+      });
+
+      confirmResetBtn.addEventListener('click', function() {
+        resetToast.classList.remove('show');
+        try {
+          localStorage.removeItem(STORAGE_TODAY_KEY);
+        } catch (e) {}
+        if (audio.src) {
+          audio.pause();
+        }
+        prepareIdleStage();
+      });
 
       // ==================== 文青木質與風鈴合成音效引擎（Web Audio API） ====================
       function getSfxContext() {
@@ -1711,8 +2917,13 @@
       }
 
       function fetchCardFromApi(excludeKey) {
+        const col = loadCollectionMap();
+        const collectedIds = Object.keys(col).join(',');
         const sep = GAS_API_URL.indexOf('?') === -1 ? '?' : '&';
-        const url = GAS_API_URL + sep + 'exclude=' + encodeURIComponent(excludeKey || '') + '&t=' + Date.now();
+        const url = GAS_API_URL + sep +
+          'exclude=' + encodeURIComponent(excludeKey || '') +
+          '&collected=' + encodeURIComponent(collectedIds) +
+          '&t=' + Date.now();
         return fetch(url, { method: 'GET' }).then(function(res) {
           if (!res.ok) throw new Error('Network error');
           return res.json();
@@ -1734,10 +2945,14 @@
           });
         } else {
           dataPromise = new Promise(function(resolve) {
-            const currentTitle = cardTitle.textContent;
-            const pool = PREVIEW_CARDS.filter(function(c) { return c.title !== currentTitle; });
+            const col = loadCollectionMap();
+            const uncollected = PREVIEW_CARDS.filter(function(c) { return !col[c.day]; });
+            const pool = uncollected.length > 0 ? uncollected : PREVIEW_CARDS;
             const next = pool[Math.floor(Math.random() * pool.length)] || PREVIEW_CARDS[0];
-            resolve(next);
+            resolve(Object.assign({}, next, {
+              total: PREVIEW_CARDS.length,
+              catalogIds: PREVIEW_CARDS.map(function(c) { return c.day; })
+            }));
           });
         }
 
@@ -1750,9 +2965,25 @@
             footerActions.classList.add('visible');
             renderCardContent(cardData, '');
           } else {
+            saveTodayDraw(cardData);
             showStickNumberStage(cardData);
           }
         });
+      }
+
+      // 當天重複感應時，直接展開今日已珍藏的籤詩（不再重複抽籤）
+      function showDirectSavedCard(savedCard) {
+        clearStageTimers();
+        drawStage.classList.add('hidden');
+        stickRevealStage.classList.remove('active', 'fade-out');
+        stickRevealStage.style.display = 'none';
+
+        const lotLabel = toChineseLotNumber(savedCard && savedCard.day);
+        omikujiCard.style.display = 'block';
+        void omikujiCard.offsetWidth;
+        omikujiCard.classList.add('revealed');
+        footerActions.classList.add('visible');
+        renderCardContent(savedCard, lotLabel);
       }
 
       function prepareIdleStage() {
@@ -1786,20 +3017,17 @@
         startOmikujiDraw('');
       });
 
-      redrawBtn.addEventListener('click', function() {
-        playClickWoodSfx();
-        if (audio.src) {
-          audio.pause();
-          const unlock = audio.play();
-          if (unlock && typeof unlock.catch === 'function') {
-            unlock.then(function() { audio.pause(); }).catch(function() {});
-          }
-        }
-        startOmikujiDraw(currentCardKey);
-      });
-
       initWaveformBars();
-      prepareIdleStage();
+      updateCollectionCounters();
+
+      // 啟動時檢查今天是否已經抽過籤：若已抽過則直接展示今日珍藏，否則進入搖籤待機畫面
+      const savedToday = loadTodayDraw();
+      if (savedToday) {
+        dailyHintNote.textContent = '今日拾光已珍藏 · 明日再來抽取新籤';
+        showDirectSavedCard(savedToday);
+      } else {
+        prepareIdleStage();
+      }
     })();
   </script>
 </body>
