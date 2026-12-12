@@ -43,9 +43,9 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 20px 16px calc(92px + env(safe-area-inset-bottom, 0px));
-      line-height: 1.7;
+      justify-content: flex-start;
+      padding: 14px 16px calc(110px + env(safe-area-inset-bottom, 20px));
+      line-height: 1.65;
       overflow-x: hidden;
     }
 
@@ -645,7 +645,7 @@
     .slip-inner-border {
       border: 1px solid rgba(43, 38, 35, 0.15);
       border-radius: 15px;
-      padding: 18px 16px 20px;
+      padding: 14px 15px 16px;
       position: relative;
     }
 
@@ -654,8 +654,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 14px;
-      margin-bottom: 16px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
       border-bottom: 1px dashed rgba(43, 38, 35, 0.16);
     }
 
@@ -757,10 +757,11 @@
       position: relative;
       width: 100%;
       aspect-ratio: 1 / 1;
+      max-height: 310px;
       border-radius: 12px;
       overflow: hidden;
       background-color: #EDE6DA;
-      margin-bottom: 18px;
+      margin: 0 auto 14px;
       border: 1px solid rgba(43, 38, 35, 0.08);
     }
 
@@ -807,7 +808,7 @@
     /* 籤詩主題與鼓勵文字 */
     .card-content {
       padding: 0 4px;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
 
     .theme-kicker {
@@ -815,17 +816,17 @@
       font-size: 11px;
       letter-spacing: 0.16em;
       color: var(--warm-orange);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
       font-weight: 500;
     }
 
     .card-title {
       font-family: 'Noto Serif TC', serif;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
-      line-height: 1.45;
+      line-height: 1.4;
       color: var(--ink-primary);
-      margin-bottom: 12px;
+      margin-bottom: 9px;
       letter-spacing: 0.05em;
     }
 
@@ -833,36 +834,36 @@
       width: 30px;
       height: 1.5px;
       background-color: var(--warm-orange);
-      margin-bottom: 13px;
+      margin-bottom: 10px;
       opacity: 0.7;
     }
 
     .card-body {
       font-family: 'Noto Serif TC', serif;
-      font-size: 14.8px;
+      font-size: 14.5px;
       font-weight: 400;
-      line-height: 1.88;
+      line-height: 1.78;
       color: var(--ink-secondary);
       letter-spacing: 0.03em;
       white-space: pre-line;
     }
 
-    /* 音樂與音波播放器（暖橘色調） */
+    /* 音樂與音波播放器（精巧暖橘色調） */
     .audio-panel {
       background: #F3EDE2;
       border: 1px solid rgba(43, 38, 35, 0.09);
       border-radius: 12px;
-      padding: 9px 12px;
+      padding: 8px 12px;
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
     }
 
     .play-btn {
       position: relative;
       flex-shrink: 0;
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       border: none;
       background-color: var(--warm-orange);
@@ -873,23 +874,6 @@
       justify-content: center;
       transition: transform 0.2s ease, background-color 0.25s ease;
       box-shadow: 0 3px 10px rgba(217, 107, 39, 0.26);
-    }
-
-    .play-btn {
-      position: relative;
-      flex-shrink: 0;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: none;
-      background-color: var(--warm-orange);
-      color: #FCF9F2;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.2s ease, background-color 0.25s ease;
-      box-shadow: 0 4px 12px rgba(217, 107, 39, 0.28);
     }
 
     .play-btn:hover {
@@ -983,8 +967,8 @@
 
     /* 底部操作區 */
     .footer-actions {
-      margin-top: 18px;
-      margin-bottom: 12px;
+      margin-top: 14px;
+      margin-bottom: 16px;
       display: none;
       flex-direction: column;
       align-items: center;
