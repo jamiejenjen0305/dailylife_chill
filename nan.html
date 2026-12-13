@@ -126,7 +126,8 @@
       </a>
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600">
         <a href="#comparison" class="hover:text-[#1E6B7B] transition-colors">今昔對照</a>
-        <a href="#geo-map" class="hover:text-[#1E6B7B] transition-colors">地圖與 3D</a>
+        <a href="#geo-map" class="hover:text-[#1E6B7B] transition-colors">地圖對照</a>
+        <a href="#flightGameSection" class="hover:text-[#1E6B7B] transition-colors">3D飛行遊戲</a>
         <a href="#chronicle" class="hover:text-[#1E6B7B] transition-colors">脈絡與觀點</a>
         <a href="#quiz-section" class="hover:text-[#1E6B7B] transition-colors">地景偵探測驗</a>
       </nav>
@@ -136,7 +137,8 @@
     </div>
     <div id="mobileMenu" class="hidden md:hidden border-t border-stone-200 bg-[#FAF8F5] px-4 py-3 space-y-2 text-sm">
       <a href="#comparison" class="block py-1.5 text-stone-700 hover:text-[#1E6B7B]">今昔對照</a>
-      <a href="#geo-map" class="block py-1.5 text-stone-700 hover:text-[#1E6B7B]">地圖與 3D</a>
+      <a href="#geo-map" class="block py-1.5 text-stone-700 hover:text-[#1E6B7B]">地圖對照</a>
+      <a href="#flightGameSection" class="block py-1.5 text-stone-700 hover:text-[#1E6B7B]">3D飛行遊戲</a>
       <a href="#chronicle" class="block py-1.5 text-stone-700 hover:text-[#1E6B7B]">脈絡與觀點</a>
       <a href="#quiz-section" class="block py-1.5 text-stone-700 hover:text-[#1E6B7B]">地景偵探測驗</a>
     </div>
@@ -148,15 +150,15 @@
     <section class="relative overflow-hidden rounded-3xl glass-card p-6 sm:p-10 lg:p-12">
       <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-teal-500/10 blur-3xl pointer-events-none"></div>
       <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-amber-500/10 blur-3xl pointer-events-none"></div>
-      <div class="relative z-10 max-w-3xl space-y-5">
+      <div class="relative z-10 space-y-5">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200/80 text-[#1E6B7B] text-xs font-semibold tracking-wide">
           <i data-lucide="compass" class="w-3.5 h-3.5"></i>
           <span>TAIPEI NANJICHANG · 1909–2026+ 地理探究策展</span>
         </div>
-        <h1 class="font-serif-tc text-3xl sm:text-5xl font-black text-stone-900 leading-tight tracking-tight">
-          從跑道到夜市：<br class="sm:hidden" />臺北「南機場」百年變遷
+        <h1 class="font-serif-tc text-[1.35rem] sm:text-3xl md:text-4xl lg:text-[2.65rem] font-black text-stone-900 leading-tight tracking-tight whitespace-nowrap">
+          從跑道到夜市：臺北「南機場」百年變遷
         </h1>
-        <p class="text-base sm:text-lg text-stone-600 leading-relaxed">
+        <p class="text-base sm:text-lg text-stone-600 leading-relaxed max-w-3xl">
           為什麼沒有飛機起降的夜市，卻叫做「南機場」？走進新店溪畔的百年土地演替：從 1909 年日軍古亭庄練兵場（馬場町）與二戰「臺北南飛行場」跑道，戰後高爾夫球場、違建聚落與 1964 年配備飛天旋轉梯的一期整宅，到 1977 年青年公園、庶民美食雲集的南機場夜市，以及 2024 年 0403 強震後加速推進的公辦都更與萬大線時代。
         </p>
       </div>
@@ -234,8 +236,8 @@
     <section id="geo-map" class="space-y-8">
       <div class="space-y-2">
         <span class="text-xs font-bold tracking-widest uppercase text-[#1E6B7B]">02 / Spatial Geography &amp; 3D Diorama</span>
-        <h2 class="font-serif-tc text-2xl sm:text-3xl font-bold text-stone-900">古今地理雙圖對照與 3D 立體地景</h2>
-        <p class="text-sm sm:text-base text-stone-600">左側採用中研院臺灣百年歷史地圖（可切換 1904–1989 四代古圖），右側同步對應衛星實景；下方 3D 模型可旋轉切換「1941 飛行場／1977 整宅與公園／2026 夜市與都更」。</p>
+        <h2 class="font-serif-tc text-2xl sm:text-3xl font-bold text-stone-900">古今地理雙圖對照</h2>
+        <p class="text-sm sm:text-base text-stone-600">左側採用中研院臺灣百年歷史地圖（可切換 1904–1989 四代古圖），右側同步對應衛星實景。</p>
       </div>
 
       <!-- Dual Synced Maps -->
@@ -422,7 +424,7 @@
       </div>
 
       <!-- Three.js + WebGL 3D Flight Game Launcher Card (Opens 1024x768 Theater Window) -->
-      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
+      <div id="flightGameSection" class="glass-card rounded-3xl p-5 sm:p-7 space-y-5 scroll-mt-20">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center gap-2">
@@ -431,7 +433,7 @@
             </div>
             <h3 class="font-serif-tc text-xl sm:text-2xl font-bold text-stone-900">南機場百年時空飛行：駕駛 1945 雙翼機收集四代歷史信物</h3>
             <p class="text-xs sm:text-sm text-stone-600 max-w-3xl leading-relaxed">
-              從 1945 主跑道升空，飛越對應地標上空收集<strong>偵察膠捲傘、救濟物資箱、記憶熱氣球與夜市天燈</strong>，即時閱讀該年代地景變遷的因果故事；集齊任務後直接飛進天空開啟的<strong>「巨大 3D 時空雲門」</strong>，一路穿越至 2026 黃昏夜市並衝進<strong>「百年凱旋門」</strong>通關！
+              從 1945 主跑道升空，飛越對應地標上空收集<strong>偵察膠捲傘、救濟物資箱、記憶熱氣球與夜市天燈</strong>，即時閱讀該年代地景變遷的因果故事；集齊任務後直接飛進天空開啟的<strong>「巨大 3D 時空雲門」</strong>，一路穿越至「都更 Future」黃昏夜市並衝進<strong>「百年凱旋門」</strong>通關！
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -452,7 +454,7 @@
           </div>
           <div class="rounded-2xl bg-stone-50 border border-stone-200/80 p-3.5 space-y-1">
             <div class="font-bold text-stone-900 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cyan-600"></span>衝進 3D 雲門過關</div>
-            <p class="text-stone-600 leading-relaxed">完成任務後天空開啟巨大旋轉時空雲門，開飛機衝進去即跨年代；2026 集滿衝進金色凱旋門結算通關。</p>
+            <p class="text-stone-600 leading-relaxed">完成任務後天空開啟巨大旋轉時空雲門，開飛機衝進去即跨年代；都更 Future 集滿衝進金色凱旋門結算通關。</p>
           </div>
           <div class="rounded-2xl bg-stone-50 border border-stone-200/80 p-3.5 space-y-1">
             <div class="font-bold text-stone-900 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-600"></span>桌機視窗／手機搖桿</div>
@@ -505,7 +507,7 @@
                   <button data-era3d="1945" class="diorama-era-btn px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-bold bg-amber-400 text-stone-950">1945</button>
                   <button data-era3d="1957" class="diorama-era-btn px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-bold bg-white/10 text-white/75 hover:bg-white/20">1957</button>
                   <button data-era3d="1974" class="diorama-era-btn px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-bold bg-white/10 text-white/75 hover:bg-white/20">1974</button>
-                  <button data-era3d="2026" class="diorama-era-btn px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-bold bg-white/10 text-white/75 hover:bg-white/20">2026</button>
+                  <button data-era3d="2026" class="diorama-era-btn px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-bold bg-white/10 text-white/75 hover:bg-white/20">都更 Future</button>
                 </div>
               </div>
 
@@ -680,11 +682,11 @@
                   <div><strong>1945 軍事飛行場：</strong>日治時期設跑道與機棚，北緣仍為加蚋仔水圳與農田。</div>
                   <div><strong>1957 球場與違建：</strong>跑道改建高爾夫球場；人口與八七水災災民沿水溝搭起 7,800 戶違建。</div>
                   <div><strong>1974 整宅與公園：</strong>萬大計畫推動「先建後拆」一二三期整宅，球場轉型 24.4 公頃青年公園。</div>
-                  <div><strong>2026 夜市與都更：</strong>夜市美食與食物銀行共生，0403 震後加速邁向 24 層耐震公辦都更。</div>
+                  <div><strong>都更 Future（2026+）：</strong>夜市美食與食物銀行共生，0403 震後加速邁向 24 層耐震公辦都更。</div>
                 </div>
                 <div class="grid grid-cols-2 gap-2.5 pt-1">
                   <button id="victoryReplayBtn" type="button" class="py-2.5 rounded-xl bg-gradient-to-r from-[#B84A39] to-[#C88A2E] text-white text-xs sm:text-sm font-bold shadow">↺ 再飛一次挑戰高分</button>
-                  <button id="victoryOrbitBtn" type="button" class="py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-white text-xs sm:text-sm font-bold shadow">🔭 自由欣賞 2026 夜景</button>
+                  <button id="victoryOrbitBtn" type="button" class="py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-white text-xs sm:text-sm font-bold shadow">🔭 自由欣賞 都更 Future 夜景</button>
                 </div>
               </div>
             </div>
@@ -999,6 +1001,7 @@
     // 3. Three.js + WebGL 3D Flight Recon Game (Ho-107 Biplane + 1024x768 Modal + Vast Taipei Basin)
     // ==========================================
     const eraOrder = ['1945', '1957', '1974', '2026'];
+    const eraDisplay = (k) => k === '2026' ? '都更 Future' : `${k} 年代`;
     const era3DMeta = {
       '1945': {
         label: '1945 臺北南飛行場',
@@ -1013,7 +1016,7 @@
         skyTop: '#4589bc', skyBot: '#f0e6d2', fogColor: '#d5dde2', lightColor: '#ffe7c2', lightInt: 0.82, hemiSky: '#fef9c3', hemiGround: '#64748b'
       },
       '2026': {
-        label: '2026 現代南機場（黃昏）',
+        label: '都更 Future・未來南機場（黃昏）',
         skyTop: '#1e3361', skyBot: '#ee885a', fogColor: '#6d5e7a', lightColor: '#ffa96b', lightInt: 0.65, hemiSky: '#fca5a5', hemiGround: '#334155'
       }
     };
@@ -1723,7 +1726,7 @@
       const targets = eraReconTargets[current3DEra] || [];
       const doneInEra = targets.filter(t => t.done).length;
       const isLastEra = (flightState.eraIndex === eraOrder.length - 1);
-      const shouldOpen = (flightState.phase === 'flying') && (isLastEra ? (doneInEra >= 3) : (doneInEra >= 3 || (doneInEra >= 1 && flightState.eraElapsed >= 15)));
+      const shouldOpen = (flightState.phase === 'flying') && (doneInEra >= 3 || (doneInEra >= 1 && flightState.eraElapsed >= 15));
       if (shouldOpen && !portalState.open) {
         portalState.open = true;
         portalState.isFinale = isLastEra;
@@ -1756,7 +1759,7 @@
 
       const targets = eraReconTargets[current3DEra] || [];
       const collected = targets.filter(t => t.done);
-      document.getElementById('eraReviewBadge').textContent = `☁️ 通過 ${current3DEra} 年代關卡・歷史情報確認（${collected.length}/${targets.length}）`;
+      document.getElementById('eraReviewBadge').textContent = `☁️ 通過 ${eraDisplay(current3DEra)} 關卡・歷史情報確認（${collected.length}/${targets.length}）`;
       const cardsEl = document.getElementById('eraReviewCards');
       if (collected.length > 0) {
         cardsEl.innerHTML = collected.map(t => `
@@ -1771,7 +1774,7 @@
       } else {
         cardsEl.innerHTML = `<div class="rounded-xl bg-stone-100 p-3 text-xs text-stone-600 text-center">本年代尚未收集到空中信物，建議下個關卡飛近信物收集歷史小卡！</div>`;
       }
-      document.getElementById('confirmNextEraBtn').textContent = `✅ 確認情報・前往 ${toEra} 年代 →`;
+      document.getElementById('confirmNextEraBtn').textContent = `✅ 確認情報・前往 ${eraDisplay(toEra)} →`;
       document.getElementById('eraReviewModal').classList.remove('hidden');
     }
 
@@ -1805,11 +1808,16 @@
         `).join('');
       }
       if (nextBtn) {
-        const canAdvance = flightState.phase === 'flying' && flightState.eraIndex < eraOrder.length - 1 && (doneInEra >= 1 || flightState.eraElapsed >= 10);
+        const isLast = (flightState.eraIndex === eraOrder.length - 1);
+        const canAdvance = flightState.phase === 'flying' && (isLast ? (doneInEra >= 3 || (doneInEra >= 1 && flightState.eraElapsed >= 15)) : (doneInEra >= 1 || flightState.eraElapsed >= 10));
         nextBtn.classList.toggle('hidden', !canAdvance);
         if (canAdvance) {
-          const nxt = eraOrder[flightState.eraIndex + 1];
-          nextBtn.textContent = `☁ 衝入雲層・進入 ${nxt} 年代 →`;
+          if (isLast) {
+            nextBtn.textContent = '🏆 衝入金色凱旋門・結算通關 →';
+          } else {
+            const nxt = eraOrder[flightState.eraIndex + 1];
+            nextBtn.textContent = `☁ 衝入雲層・進入 ${eraDisplay(nxt)} →`;
+          }
         }
       }
     }
@@ -1926,7 +1934,7 @@
       const card = document.getElementById('reconCardPopup');
       const badge = document.getElementById('reconCardEraBadge');
       const ptsEl = document.getElementById('reconCardPts');
-      if (badge) badge.textContent = `${current3DEra} 年代重要情報`;
+      if (badge) badge.textContent = `${eraDisplay(current3DEra)} 重要情報`;
       if (ptsEl) ptsEl.textContent = comboCount > 1 ? `🔥 ${comboCount}連擊 +${pts}分` : `+${pts} 分`;
       document.getElementById('reconCardTitle').textContent = t.name;
       document.getElementById('reconCardDesc').textContent = t.desc;
@@ -1952,7 +1960,7 @@
       flightState.score += 200;
       soundFX.playWarp();
       const overlay = document.getElementById('cloudWarpOverlay');
-      document.getElementById('cloudWarpYear').textContent = `${fromEra} ☁ ${toEra}`;
+      document.getElementById('cloudWarpYear').textContent = `${fromEra === '2026' ? '都更 Future' : fromEra} ☁ ${toEra === '2026' ? '都更 Future' : toEra}`;
       overlay.style.opacity = '1';
 
       setTimeout(() => {
@@ -1962,7 +1970,7 @@
         rebuildReconBeacons();
         updateMissionHUD();
         document.getElementById('hudScore').textContent = String(flightState.score);
-        showFlightToast(toEra === '2026' ? '🌆 穿雲而出！抵達 2026 黃昏點燈南機場！' : `✨ 穿越時空雲層！進入 ${toEra} 年代南機場！`);
+        showFlightToast(toEra === '2026' ? '🌆 穿雲而出！抵達「都更 Future」黃昏點燈南機場！' : `✨ 穿越時空雲層！進入 ${toEra} 年代南機場！`);
       }, 480);
       setTimeout(() => {
         overlay.style.opacity = '0';
@@ -2763,7 +2771,10 @@
       showFlightToast(flightState.autoReturn ? '🧭 自動返航啟動：導引返回南機場與最近地標' : '✈️ 已切換回手動飛行操控');
     }
     document.getElementById('flightAutoReturnBtn').addEventListener('click', toggleAutoReturn);
-    document.getElementById('nextEraWarpBtn').addEventListener('click', () => openEraReviewModal());
+    document.getElementById('nextEraWarpBtn').addEventListener('click', () => {
+      if (flightState.eraIndex === eraOrder.length - 1) triggerFinalVictory();
+      else openEraReviewModal();
+    });
 
     document.getElementById('flightAudioBtn').addEventListener('click', () => {
       flightState.audioEnabled = !flightState.audioEnabled;
