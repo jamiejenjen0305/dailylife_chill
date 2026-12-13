@@ -2,26 +2,25 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>今日拾光 · Daily Lot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>今日拾光 · DAILY LOT</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="https://github.com/jamiejenjen0305/dailylife_chill/blob/main/home_bg.png?raw=true" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-paper: #F4EFE6;
       --bg-card: #FCF9F2;
       --ink-primary: #2B2623;
-      --ink-secondary: #5E564F;
+      --ink-secondary: #685E55;
       --ink-muted: #968D84;
-
-      /* 統一暖橘色系 */
       --warm-orange: #D96B27;
       --warm-orange-deep: #B84D14;
       --warm-orange-light: #F39237;
-      --warm-orange-soft: rgba(217, 107, 39, 0.1);
+      --warm-orange-soft: rgba(217, 107, 39, 0.12);
       --border-ink: rgba(43, 38, 35, 0.14);
-      --shadow-card: 0 22px 52px rgba(43, 38, 35, 0.09), 0 2px 10px rgba(43, 38, 35, 0.04);
+      --shadow-card: 0 18px 44px rgba(43, 38, 35, 0.08);
     }
 
     * {
@@ -43,7 +42,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
+      justify-content: center;
       padding: 10px 14px calc(76px + env(safe-area-inset-bottom, 16px));
       line-height: 1.58;
       overflow-x: hidden;
@@ -86,6 +85,8 @@
       font-family: 'Noto Serif TC', serif;
       font-weight: 600;
       color: var(--ink-secondary);
+      cursor: pointer;
+      user-select: none;
     }
 
     .brand-dot {
@@ -95,29 +96,39 @@
       background-color: var(--warm-orange);
     }
 
-    /* ==================== 第一階段：精緻搖籤筒舞台 ==================== */
+    /* ==================== 第一階段：手機比例手繪森林搖籤舞台 ==================== */
     .draw-stage {
-      background: var(--bg-card);
-      border: 1px solid var(--border-ink);
-      border-radius: 22px;
-      padding: 40px 24px 36px;
+      width: 100%;
+      aspect-ratio: 9 / 17.5;
+      min-height: 620px;
+      max-height: 760px;
+      background-color: #E6ECE0;
+      background-image: url('https://github.com/jamiejenjen0305/dailylife_chill/blob/main/home_bg.png?raw=true');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      border: 1px solid rgba(78, 97, 81, 0.22);
+      border-radius: 26px;
+      padding: 32px 22px 32px;
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 16px 14px calc(76px + env(safe-area-inset-bottom, 16px));
-      line-height: 1.58;
-      overflow-x: hidden;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
     .draw-stage::after {
       content: "";
       position: absolute;
       inset: 10px;
-      border: 1px solid rgba(43, 38, 35, 0.08);
-      border-radius: 15px;
+      border: 1px solid rgba(255, 252, 245, 0.48);
+      border-radius: 19px;
       pointer-events: none;
+      z-index: 2;
     }
 
     .draw-stage.hidden {
@@ -131,41 +142,57 @@
 
     .halo-glow {
       position: absolute;
-      width: 220px;
-      height: 220px;
+      width: 240px;
+      height: 240px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(243, 146, 55, 0.16) 0%, rgba(217, 107, 39, 0.04) 55%, transparent 75%);
-      top: 50%;
+      background: radial-gradient(circle, rgba(255, 249, 226, 0.72) 0%, rgba(243, 146, 55, 0.12) 52%, transparent 75%);
+      top: 43%;
       left: 50%;
-      transform: translate(-50%, -56%);
-      animation: haloPulse 3.2s ease-in-out infinite;
+      transform: translate(-50%, -50%);
+      animation: haloPulse 3.6s ease-in-out infinite;
       pointer-events: none;
+      z-index: 1;
     }
 
     @keyframes haloPulse {
-      0%, 100% { transform: translate(-50%, -56%) scale(0.94); opacity: 0.7; }
-      50%      { transform: translate(-50%, -56%) scale(1.08); opacity: 1; }
+      0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.72; }
+      50%      { transform: translate(-50%, -50%) scale(1.07); opacity: 0.96; }
     }
 
     .shrine-caption {
       font-family: 'Noto Serif TC', serif;
-      font-size: 12px;
-      letter-spacing: 0.28em;
-      color: var(--ink-muted);
+      font-size: 11.5px;
+      letter-spacing: 0.26em;
+      color: #4E6151;
+      background: rgba(252, 249, 242, 0.78);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      padding: 5px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(78, 97, 81, 0.16);
       margin-bottom: 18px;
       position: relative;
-      z-index: 1;
+      z-index: 3;
     }
 
     .omikuji-box-wrap {
       position: relative;
-      width: 170px;
+      width: 176px;
       height: 196px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 14px;
-      z-index: 1;
+      margin: 0 0 14px;
+      z-index: 3;
+    }
+
+    .draw-bottom-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 3;
+      width: 100%;
     }
 
     .omikuji-svg {
@@ -314,27 +341,33 @@
       font-size: 18px;
       font-weight: 700;
       letter-spacing: 0.16em;
-      color: var(--ink-primary);
-      margin-bottom: 6px;
+      color: #2B332A;
+      text-shadow: 0 1px 8px rgba(252, 249, 242, 0.9);
+      margin-bottom: 5px;
       position: relative;
-      z-index: 1;
+      z-index: 3;
       transition: opacity 0.3s ease;
     }
 
     .draw-status-sub {
       font-size: 12.5px;
       letter-spacing: 0.08em;
-      color: var(--ink-secondary);
+      color: #4A5749;
+      text-shadow: 0 1px 6px rgba(252, 249, 242, 0.85);
       position: relative;
-      z-index: 1;
+      z-index: 3;
       transition: opacity 0.3s ease;
+    }
+
+    .draw-status-sub:empty {
+      display: none;
     }
 
     /* 開始抽籤主按鈕 */
     .start-draw-btn {
-      margin-top: 22px;
+      margin-top: 16px;
       position: relative;
-      z-index: 1;
+      z-index: 3;
       background: linear-gradient(135deg, var(--warm-orange) 0%, var(--warm-orange-deep) 100%);
       color: #FCF9F2;
       border: none;
@@ -346,7 +379,7 @@
       letter-spacing: 0.2em;
       padding-right: calc(34px - 0.2em);
       cursor: pointer;
-      box-shadow: 0 8px 22px rgba(217, 107, 39, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      box-shadow: 0 8px 22px rgba(184, 77, 20, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       transition: transform 0.22s ease, box-shadow 0.25s ease, opacity 0.3s ease;
       animation: btnBreath 2.8s ease-in-out infinite;
     }
@@ -625,7 +658,7 @@
       position: relative;
     }
 
-    /* 頂部：方案一（左上兩小行） + 右上無框暖橘吉凶大字 */
+    /* 頂部：左上兩小行 + 右上無框暖橘吉凶大字 */
     .slip-header {
       display: flex;
       justify-content: space-between;
@@ -1032,9 +1065,9 @@
     .collection-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(43, 38, 35, 0.45);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      background: rgba(34, 29, 25, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       z-index: 50;
       display: none;
       align-items: flex-end;
@@ -1062,7 +1095,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border-ink);
       border-radius: 22px;
-      box-shadow: 0 24px 60px rgba(43, 38, 35, 0.22);
+      box-shadow: 0 24px 60px rgba(43, 38, 35, 0.25);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -1084,7 +1117,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .collection-title {
@@ -1103,7 +1136,7 @@
 
     .collection-fraction {
       font-family: 'Noto Serif TC', serif;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--warm-orange);
       letter-spacing: 0.06em;
@@ -1120,20 +1153,31 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
+      font-size: 14px;
       line-height: 1;
     }
 
     .collection-subtitle {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--ink-secondary);
-      letter-spacing: 0.06em;
-      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+      margin-bottom: 11px;
+    }
+
+    .collection-subtitle em {
+      font-style: normal;
+      color: var(--warm-orange);
+    }
+
+    .collection-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
     .collection-progress-track {
-      width: 100%;
-      height: 6px;
+      flex: 1;
+      height: 5px;
       background: #EAE3D6;
       border-radius: 999px;
       overflow: hidden;
@@ -1147,8 +1191,37 @@
       transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    /* 全部 / 已珍藏 極簡切換開關 */
+    .collection-filter-tabs {
+      display: inline-flex;
+      background: #EFE9DD;
+      padding: 2px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .filter-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 10.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: all 0.2s ease;
+    }
+
+    .filter-tab-btn.active {
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      font-weight: 500;
+      box-shadow: 0 1px 4px rgba(43, 38, 35, 0.1);
+    }
+
     .collection-grid-wrap {
-      padding: 14px 16px 20px;
+      padding: 16px 18px 22px;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       flex: 1;
@@ -1157,48 +1230,55 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       grid-auto-rows: max-content;
       align-content: start;
-      gap: 10px;
+      gap: 11px;
     }
 
+    /* 未解鎖槽位：安靜的淡虛線明信片框＋輕柔編號 */
     .album-slot {
       width: 100%;
       height: 98px;
-      border-radius: 12px;
-      border: 1px solid rgba(43, 38, 35, 0.1);
-      background: #EFECE6;
+      border-radius: 11px;
+      border: 1px dashed rgba(43, 38, 35, 0.13);
+      background: rgba(239, 234, 224, 0.42);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 6px 4px;
       text-align: center;
       position: relative;
       overflow: hidden;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .album-slot.unlocked {
-      background: #F7F1E5;
-      border-color: rgba(217, 107, 39, 0.28);
+      border-style: solid;
+      background: #FCF9F2;
+      border-color: rgba(217, 107, 39, 0.35);
+      box-shadow: 0 4px 12px rgba(43, 38, 35, 0.06);
       cursor: pointer;
+      flex-direction: column;
       padding: 0;
     }
 
     .album-slot.unlocked:hover {
       transform: translateY(-2px);
       border-color: var(--warm-orange);
+      box-shadow: 0 6px 16px rgba(217, 107, 39, 0.18);
+    }
+
+    .album-slot.unlocked:active {
+      transform: scale(0.96);
     }
 
     .album-slot.unlocked img {
       width: 100%;
-      height: 72px;
+      height: 73px;
       object-fit: cover;
       display: block;
       flex-shrink: 0;
     }
 
     .album-slot-caption {
-      height: 26px;
+      height: 25px;
       width: 100%;
       flex-shrink: 0;
       display: flex;
@@ -1209,32 +1289,23 @@
       font-weight: 600;
       color: var(--ink-primary);
       background: #FCF9F2;
-      letter-spacing: 0.05em;
-    }
-
-    .album-lock-icon {
-      width: 15px;
-      height: 15px;
-      stroke: var(--ink-muted);
-      fill: none;
-      stroke-width: 1.7;
-      margin-bottom: 5px;
-      opacity: 0.75;
-    }
-
-    .album-locked-text {
-      font-size: 10px;
-      color: var(--ink-muted);
       letter-spacing: 0.06em;
+    }
+
+    .album-slot-num {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: rgba(150, 141, 132, 0.55);
     }
 
     /* ==================== 美術館拍立得滑動展廳（燈箱輪播） ==================== */
     .gallery-lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(28, 24, 21, 0.88);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(28, 24, 21, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       z-index: 70;
       display: none;
       flex-direction: column;
@@ -1531,113 +1602,89 @@
       padding: 0 20px;
     }
 
-    .gallery-controls-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .gallery-step-btn {
-      background: rgba(255, 255, 255, 0.12);
-      color: #F4EFE6;
-      border: 1px solid rgba(244, 239, 230, 0.26);
-      padding: 8px 15px;
-      border-radius: 999px;
-      font-family: 'Noto Serif TC', serif;
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
-    }
-
-    .gallery-step-btn:hover:not(:disabled) {
-      background: rgba(217, 107, 39, 0.85);
-      border-color: var(--warm-orange);
-    }
-
-    .gallery-step-btn:disabled {
-      opacity: 0.3;
-      cursor: default;
-    }
-
     .gallery-swipe-hint {
       font-size: 11.5px;
       letter-spacing: 0.14em;
-      color: rgba(244, 239, 230, 0.65);
+      color: rgba(244, 239, 230, 0.62);
     }
 
+    /* 精簡單顆修長展廳隨身聽膠囊按鈕 */
     .gallery-listen-btn {
       background: linear-gradient(135deg, var(--warm-orange) 0%, var(--warm-orange-deep) 100%);
       color: #FCF9F2;
-      border: none;
-      padding: 9px 22px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 11px 28px;
       border-radius: 999px;
       font-family: 'Noto Serif TC', serif;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       letter-spacing: 0.12em;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-    }
-
-    /* 隱藏測試重置確認浮層 */
-    .reset-toast {
-      position: fixed;
-      top: 18px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-16px);
-      background: var(--ink-primary);
-      color: #FCF9F2;
-      padding: 10px 16px;
-      border-radius: 14px;
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      box-shadow: 0 12px 30px rgba(43, 38, 35, 0.25);
-      z-index: 80;
-      display: none;
+      display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
-      opacity: 0;
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      min-width: 224px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+      transition: transform 0.2s ease, opacity 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .reset-toast.show {
-      display: flex;
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+    .gallery-listen-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 30px rgba(217, 107, 39, 0.42);
     }
 
-    .reset-toast-btn {
-      background: var(--warm-orange);
-      color: #FCF9F2;
-      border: none;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      cursor: pointer;
+    .gallery-listen-btn:active:not(:disabled) {
+      transform: scale(0.97);
     }
 
-    .reset-toast-cancel {
-      background: transparent;
-      color: #D4CCC2;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      cursor: pointer;
+    .gallery-listen-btn:disabled {
+      background: rgba(255, 255, 255, 0.12);
+      color: rgba(244, 239, 230, 0.45);
+      border-color: rgba(244, 239, 230, 0.16);
+      box-shadow: none;
+      cursor: default;
+    }
+
+    /* 展廳隨身聽動態小音律條 */
+    .gallery-eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 13px;
+    }
+
+    .gallery-eq-bars span {
+      width: 2.5px;
+      height: 5px;
+      border-radius: 99px;
+      background-color: #FCF9F2;
+      transition: height 0.2s ease;
+    }
+
+    .gallery-eq-bars span:nth-child(2) { height: 10px; }
+    .gallery-eq-bars span:nth-child(3) { height: 7px; }
+    .gallery-eq-bars span:nth-child(4) { height: 11px; }
+
+    .gallery-listen-btn.is-playing .gallery-eq-bars span {
+      animation: galleryEqBounce 0.75s ease-in-out infinite alternate;
+    }
+    .gallery-listen-btn.is-playing .gallery-eq-bars span:nth-child(2) { animation-delay: 0.18s; }
+    .gallery-listen-btn.is-playing .gallery-eq-bars span:nth-child(3) { animation-delay: 0.34s; }
+    .gallery-listen-btn.is-playing .gallery-eq-bars span:nth-child(4) { animation-delay: 0.12s; }
+
+    @keyframes galleryEqBounce {
+      0%   { height: 3.5px; }
+      100% { height: 13px; }
     }
 
     .error-banner {
       display: none;
       margin-top: 10px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      background: #F9EAE8;
-      color: #8F423B;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(217, 107, 39, 0.12);
+      color: var(--warm-orange-deep);
       font-size: 12px;
       text-align: center;
     }
@@ -1645,18 +1692,18 @@
 </head>
 <body>
   <div class="container">
-    <div class="top-bar">
+    <header class="top-bar">
       <span class="brand-tag" id="secretBrandTrigger"><span class="brand-dot"></span>今日拾光 · DAILY LOT</span>
       <button class="top-collection-link" id="topCollectionBtn" type="button">
         <span>拾光收藏</span>
         <span id="topCollectionCount">0 / 4</span>
       </button>
-    </div>
+    </header>
 
-    <!-- 第一階段：精緻搖籤筒舞台 -->
+    <!-- 第一階段：手機比例手繪森林搖籤舞台 -->
     <section class="draw-stage" id="drawStage" aria-label="搖籤動畫">
       <div class="halo-glow"></div>
-      <div class="shrine-caption">心誠則靈 · 靜候今日拾光</div>
+      <div class="shrine-caption">靜謐森林 · 靜候今日拾光</div>
 
       <div class="omikuji-box-wrap" id="omikujiBoxWrap">
         <svg class="omikuji-svg" id="omikujiSvg" viewBox="0 0 160 190" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1674,7 +1721,6 @@
               <stop offset="0%" stop-color="#F7E8C8"/>
               <stop offset="100%" stop-color="#DFC492"/>
             </linearGradient>
-            <!-- 裁切區域：完全貼合桶口左右邊界（x=50~110），確保竹籤根部不會穿出桶身兩側 -->
             <clipPath id="sticksMouthClip">
               <path d="M44 0 L116 0 L116 68 L110 68 C110 72.5 96.6 75.5 80 75.5 C63.4 75.5 50 72.5 50 68 L44 68 Z"/>
             </clipPath>
@@ -1687,35 +1733,30 @@
           <path class="sparkle sparkle-2" d="M114 24 L115.5 28 L119.5 29.5 L115.5 31 L114 35 L112.5 31 L108.5 29.5 L112.5 28 Z" fill="#D96B27"/>
 
           <!-- 籤筒底部微影 -->
-          <ellipse cx="80" cy="172" rx="34" ry="5" fill="rgba(43, 38, 35, 0.1)"/>
+          <ellipse cx="80" cy="172" rx="34" ry="5" fill="rgba(43, 38, 35, 0.14)"/>
 
           <!-- 敞口籤筒深色內壁（後緣） -->
           <ellipse cx="80" cy="68" rx="30" ry="8" fill="#5A3F24" stroke="#5E4328" stroke-width="1.8"/>
 
-          <!-- 筒內多支竹木籤（全數收攏於桶口寬度內，自然高低錯落） -->
+          <!-- 筒內多支竹木籤 -->
           <g clip-path="url(#sticksMouthClip)">
             <g class="stick-cluster">
-              <!-- 後排左一 -->
               <g class="bg-stick-1" transform="rotate(-7 64 74)">
                 <rect x="59.5" y="42" width="8" height="44" rx="2.5" fill="#E3C796" stroke="#7A5A36" stroke-width="1.2"/>
                 <rect x="59.5" y="42" width="8" height="6" rx="2" fill="#C97A42"/>
               </g>
-              <!-- 後排右一 -->
               <g class="bg-stick-4" transform="rotate(7 96 74)">
                 <rect x="92.5" y="43" width="8" height="44" rx="2.5" fill="#E3C796" stroke="#7A5A36" stroke-width="1.2"/>
                 <rect x="92.5" y="43" width="8" height="6" rx="2" fill="#C97A42"/>
               </g>
-              <!-- 中排左二 -->
               <g class="bg-stick-2" transform="rotate(-3.5 72 74)">
                 <rect x="67" y="38" width="8.5" height="48" rx="2.8" fill="#EDD6AA" stroke="#7A5A36" stroke-width="1.3"/>
                 <rect x="67" y="38" width="8.5" height="6.5" rx="2" fill="#E0843C"/>
               </g>
-              <!-- 中排右二 -->
               <g class="bg-stick-3" transform="rotate(4 88 74)">
                 <rect x="84" y="39" width="8.5" height="48" rx="2.8" fill="#EDD6AA" stroke="#7A5A36" stroke-width="1.3"/>
                 <rect x="84" y="39" width="8.5" height="6.5" rx="2" fill="#E0843C"/>
               </g>
-              <!-- 主角中選籤：起初混在籤群中，搖晃後左右擺動躍出 -->
               <g class="flying-stick">
                 <rect x="75.5" y="35" width="9" height="53" rx="3" fill="url(#stickGrad)" stroke="#7A5A36" stroke-width="1.4"/>
                 <rect x="75.5" y="35" width="9" height="8" rx="2.2" fill="#D96B27"/>
@@ -1724,9 +1765,8 @@
             </g>
           </g>
 
-          <!-- 六角木質籤筒主體（遮住竹籤下半部） -->
+          <!-- 六角木質籤筒主體 -->
           <path d="M50 68 C50 72.5 63.4 76 80 76 C96.6 76 110 72.5 110 68 L117 160 C117 166 111 170 104 170 L56 170 C49 170 43 166 43 160 Z" fill="url(#woodBodyGrad)" stroke="#5E4328" stroke-width="1.8"/>
-          <!-- 立體折面高光與暗面 -->
           <path d="M50 68 C50 70.5 55 72.8 63 74.2 L59 170 L56 170 C49 170 43 166 43 160 Z" fill="rgba(255, 255, 255, 0.16)"/>
           <path d="M97 74.2 C105 72.8 110 70.5 110 68 L117 160 C117 166 111 170 104 170 L101 170 Z" fill="rgba(72, 48, 24, 0.14)"/>
 
@@ -1740,10 +1780,8 @@
           <!-- 暖橘與米白水引結繩 -->
           <path d="M47 95 Q80 102 113 95" stroke="#D96B27" stroke-width="3.2" fill="none"/>
           <path d="M47 99 Q80 106 113 99" stroke="#FCF9F2" stroke-width="2" fill="none"/>
-          <!-- 水引雙圈結 -->
           <circle cx="52" cy="97" r="4.5" stroke="#D96B27" stroke-width="1.8" fill="#FCF9F2"/>
           <circle cx="58" cy="98" r="4" stroke="#F39237" stroke-width="1.6" fill="none"/>
-          <!-- 隨搖晃擺動的小流蘇 -->
           <path class="tassel-left" d="M50 101 L46 118" stroke="#D96B27" stroke-width="2" stroke-linecap="round"/>
           <path class="tassel-right" d="M55 101 L54 119" stroke="#F39237" stroke-width="1.8" stroke-linecap="round"/>
 
@@ -1764,9 +1802,11 @@
         </svg>
       </div>
 
-      <h2 class="draw-status-title" id="drawStatusTitle">今日拾光 · 靜候一籤</h2>
-      <p class="draw-status-sub" id="drawStatusSub">深呼吸一下，點擊下方按鈕抽取今日指引</p>
-      <button class="start-draw-btn" id="startDrawBtn" type="button">開始抽籤</button>
+      <div class="draw-bottom-group">
+        <h2 class="draw-status-title" id="drawStatusTitle">今日拾光 · 靜候一籤</h2>
+        <p class="draw-status-sub" id="drawStatusSub"></p>
+        <button class="start-draw-btn" id="startDrawBtn" type="button">開始抽籤</button>
+      </div>
     </section>
 
     <!-- 第二階段：竹木籤牌特寫（顯示抽到第幾籤） -->
@@ -1850,16 +1890,22 @@
             <button class="modal-close-btn" id="closeCollectionBtn" type="button" aria-label="關閉收藏冊">✕</button>
           </div>
         </div>
-        <p class="collection-subtitle">每一次相遇，都是生活的小美好。</p>
-        <div class="collection-progress-track">
-          <div class="collection-progress-fill" id="modalProgressFill"></div>
+        <p class="collection-subtitle">每一次相遇都是小美好 · <em>點選插畫放大細賞</em></p>
+        <div class="collection-progress-row">
+          <div class="collection-progress-track">
+            <div class="collection-progress-fill" id="modalProgressFill"></div>
+          </div>
+          <div class="collection-filter-tabs" role="tablist" aria-label="篩選收藏檢視">
+            <button class="filter-tab-btn active" id="filterAllBtn" type="button">全部</button>
+            <button class="filter-tab-btn" id="filterUnlockedBtn" type="button">已珍藏</button>
+          </div>
         </div>
       </div>
       <div class="collection-grid-wrap" id="collectionGrid"></div>
     </div>
   </div>
 
-  <!-- 美術館拍立得滑動展廳彈窗 -->
+  <!-- 美術館拍立得滑動展廳彈窗（原地隨身聽） -->
   <div class="gallery-lightbox" id="galleryLightbox" aria-hidden="true">
     <div class="gallery-top-bar">
       <span class="gallery-counter" id="galleryCounter">拾光展廳 · 1 / 1</span>
@@ -1875,20 +1921,14 @@
       </button>
     </div>
     <div class="gallery-bottom-bar">
-      <span class="gallery-swipe-hint">← 滑動、拖曳或點擊按鈕切換插畫 →</span>
-      <div class="gallery-controls-row">
-        <button class="gallery-step-btn" id="galleryStepPrevBtn" type="button">← 上一張</button>
-        <button class="gallery-listen-btn" id="galleryListenBtn" type="button">聆聽這支籤的旋律</button>
-        <button class="gallery-step-btn" id="galleryStepNextBtn" type="button">下一張 →</button>
-      </div>
+      <span class="gallery-swipe-hint">← 滑動或點兩側箭頭切換畫作 →</span>
+      <button class="gallery-listen-btn" id="galleryListenBtn" type="button">
+        <span class="gallery-eq-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span id="galleryListenLabel">聆聽這支籤的旋律</span>
+      </button>
     </div>
-  </div>
-
-  <!-- 隱藏測試重置提示條（連點左上角「今日拾光 · DAILY LOT」5下觸發） -->
-  <div class="reset-toast" id="resetToast">
-    <span>測試模式：要重置今日抽籤狀態嗎？</span>
-    <button class="reset-toast-btn" id="confirmResetBtn" type="button">重置今日</button>
-    <button class="reset-toast-cancel" id="cancelResetBtn" type="button">取消</button>
   </div>
 
   <audio id="bgAudio" preload="auto" autoplay loop></audio>
@@ -1984,20 +2024,18 @@
       const closeCollectionBtn = document.getElementById('closeCollectionBtn');
       const modalFractionText = document.getElementById('modalFractionText');
       const modalProgressFill = document.getElementById('modalProgressFill');
+      const filterAllBtn = document.getElementById('filterAllBtn');
+      const filterUnlockedBtn = document.getElementById('filterUnlockedBtn');
       const collectionGrid = document.getElementById('collectionGrid');
       const galleryLightbox = document.getElementById('galleryLightbox');
       const galleryCounter = document.getElementById('galleryCounter');
       const closeGalleryBtn = document.getElementById('closeGalleryBtn');
       const galleryPrevBtn = document.getElementById('galleryPrevBtn');
       const galleryNextBtn = document.getElementById('galleryNextBtn');
-      const galleryStepPrevBtn = document.getElementById('galleryStepPrevBtn');
-      const galleryStepNextBtn = document.getElementById('galleryStepNextBtn');
       const galleryTrack = document.getElementById('galleryTrack');
       const galleryListenBtn = document.getElementById('galleryListenBtn');
+      const galleryListenLabel = document.getElementById('galleryListenLabel');
       const secretBrandTrigger = document.getElementById('secretBrandTrigger');
-      const resetToast = document.getElementById('resetToast');
-      const confirmResetBtn = document.getElementById('confirmResetBtn');
-      const cancelResetBtn = document.getElementById('cancelResetBtn');
       const errorBanner = document.getElementById('errorBanner');
       const audio = document.getElementById('bgAudio');
 
@@ -2009,6 +2047,8 @@
       let stageTimers = [];
       let sfxCtx = null;
       let todayStr = '';
+      let collectionFilterMode = 'all'; // 'all' | 'unlocked'
+      let mainCardMusicUrl = '';        // 記錄主畫面「今日之籤」的音樂網址，關閉展廳時自動還原
 
       // ==================== 每日一籤與插畫收藏本地儲存管理 ====================
       function getTodayDateString() {
@@ -2128,7 +2168,6 @@
         const unlockedKeys = Object.keys(col);
         const totalSlots = Math.max(unlockedKeys.length, meta.total || (isApiConfigured() ? unlockedKeys.length : PREVIEW_CARDS.length));
 
-        // 建立依試算表順序排列的格子清單
         const orderedIds = [];
         const seen = {};
         if (meta.catalogIds && meta.catalogIds.length > 0) {
@@ -2146,13 +2185,11 @@
           }
         });
 
-        // 整理所有已解鎖卡片陣列，供美術館橫向滑動展廳使用
         const unlockedList = [];
         orderedIds.forEach(function(id) {
           if (col[id]) unlockedList.push(col[id]);
         });
 
-        // 若尚未收集滿全部張數，補上「尚待收藏」透明畫框，讓左右視覺平衡並增添期待感
         const remainingCount = Math.max(0, totalSlots - unlockedList.length);
         const placeholderCount = Math.min(2, remainingCount);
         const galleryItems = unlockedList.slice();
@@ -2167,12 +2204,16 @@
         for (let i = 0; i < totalSlots; i++) {
           const slotId = orderedIds[i] || '';
           const unlockedItem = slotId ? col[slotId] : null;
+          if (collectionFilterMode === 'unlocked' && !unlockedItem) {
+            continue;
+          }
+
           const slotEl = document.createElement('div');
+          const numMatch = String((unlockedItem && unlockedItem.day) || slotId || '').match(/(\d+)/);
+          const displayNum = numMatch ? numMatch[1].padStart(2, '0') : String(i + 1).padStart(2, '0');
 
           if (unlockedItem) {
             slotEl.className = 'album-slot unlocked';
-            const numMatch = String(unlockedItem.day || '').match(/(\d+)/);
-            const displayNum = numMatch ? numMatch[1].padStart(2, '0') : String(i + 1).padStart(2, '0');
             slotEl.title = '點擊進入展廳欣賞「拾光 ' + displayNum + '」';
 
             const img = document.createElement('img');
@@ -2193,21 +2234,82 @@
             });
           } else {
             slotEl.className = 'album-slot';
-            slotEl.innerHTML =
-              '<svg class="album-lock-icon" viewBox="0 0 24 24">' +
-              '<rect x="5" y="11" width="14" height="10" rx="2"/>' +
-              '<path d="M8 11V7a4 4 0 0 1 8 0v4"/>' +
-              '</svg>' +
-              '<span class="album-locked-text">未相遇</span>';
+            const numSpan = document.createElement('span');
+            numSpan.className = 'album-slot-num';
+            numSpan.textContent = displayNum;
+            slotEl.appendChild(numSpan);
           }
           collectionGrid.appendChild(slotEl);
         }
       }
 
-      // ==================== 美術館拍立得滑動展廳邏輯 ====================
+      filterAllBtn.addEventListener('click', function() {
+        collectionFilterMode = 'all';
+        filterAllBtn.classList.add('active');
+        filterUnlockedBtn.classList.remove('active');
+        renderCollectionModal();
+      });
+
+      filterUnlockedBtn.addEventListener('click', function() {
+        collectionFilterMode = 'unlocked';
+        filterUnlockedBtn.classList.add('active');
+        filterAllBtn.classList.remove('active');
+        renderCollectionModal();
+      });
+
+      // ==================== 美術館拍立得滑動展廳（原地隨身聽） ====================
       let currentGalleryItems = [];
       let currentUnlockedTotal = 0;
       let activeGalleryIndex = 0;
+      let galleryPlayingUrl = '';
+
+      function updateGalleryAudioUI(item) {
+        if (item && item.isPlaceholder) {
+          galleryListenLabel.textContent = '尚待解鎖此張拾光';
+          galleryListenBtn.classList.remove('is-playing');
+          galleryListenBtn.disabled = true;
+          return;
+        }
+
+        if (!item || !item.musicUrl) {
+          galleryListenLabel.textContent = '此張插畫尚無配樂';
+          galleryListenBtn.classList.remove('is-playing');
+          galleryListenBtn.disabled = true;
+          return;
+        }
+
+        galleryListenBtn.disabled = false;
+        const isThisPlaying = !audio.paused && !audio.ended && galleryPlayingUrl === item.musicUrl;
+        if (isThisPlaying) {
+          galleryListenBtn.classList.add('is-playing');
+          galleryListenLabel.textContent = '正在播放 · 點擊暫停';
+        } else {
+          galleryListenBtn.classList.remove('is-playing');
+          galleryListenLabel.textContent = '聆聽這支籤的旋律';
+        }
+      }
+
+      function playGalleryItemMusic(item) {
+        if (!item || item.isPlaceholder || !item.musicUrl) return;
+        const targetUrl = item.musicUrl;
+        if (galleryPlayingUrl !== targetUrl || audio.src !== targetUrl) {
+          galleryPlayingUrl = targetUrl;
+          audio.src = targetUrl;
+          audio.currentTime = 0;
+        }
+        const p = audio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(function() {
+            syncAudioUI();
+            updateGalleryAudioUI(item);
+          }).catch(function() {
+            updateGalleryAudioUI(item);
+          });
+        } else {
+          syncAudioUI();
+          updateGalleryAudioUI(item);
+        }
+      }
 
       function updateGalleryActiveSlide() {
         const slides = galleryTrack.querySelectorAll('.gallery-slide');
@@ -2227,7 +2329,9 @@
           }
         });
 
+        const prevIdx = activeGalleryIndex;
         activeGalleryIndex = closestIdx;
+
         slides.forEach(function(slide, idx) {
           if (idx === closestIdx) {
             slide.classList.add('is-center');
@@ -2239,22 +2343,28 @@
         const currentItem = currentGalleryItems[closestIdx];
         if (currentItem && currentItem.isPlaceholder) {
           galleryCounter.textContent = '拾光展廳 · 尚待收藏';
-          galleryListenBtn.textContent = '尚待解鎖此張拾光';
-          galleryListenBtn.style.opacity = '0.5';
-          galleryListenBtn.disabled = true;
         } else {
           galleryCounter.textContent = '拾光展廳 · ' + (closestIdx + 1) + ' / ' + currentUnlockedTotal;
-          galleryListenBtn.textContent = '聆聽這支籤的旋律';
-          galleryListenBtn.style.opacity = '1';
-          galleryListenBtn.disabled = false;
         }
+
+        // 展廳隨身聽連動：若目前處於播放狀態，滑動切換到新畫作時自動跟著切換該畫作旋律
+        if (prevIdx !== closestIdx && galleryLightbox.classList.contains('open')) {
+          const wasPlayingInGallery = !audio.paused && !audio.ended;
+          if (wasPlayingInGallery) {
+            if (currentItem && !currentItem.isPlaceholder && currentItem.musicUrl) {
+              playGalleryItemMusic(currentItem);
+            } else {
+              audio.pause();
+            }
+          }
+        }
+
+        updateGalleryAudioUI(currentItem);
 
         const isFirst = closestIdx <= 0;
         const isLast = closestIdx >= currentGalleryItems.length - 1;
         galleryPrevBtn.disabled = isFirst;
         galleryNextBtn.disabled = isLast;
-        galleryStepPrevBtn.disabled = isFirst;
-        galleryStepNextBtn.disabled = isLast;
       }
 
       function scrollToGalleryIndex(targetIdx, instant) {
@@ -2324,7 +2434,6 @@
               '<p class="gallery-slide-text">' + (item.text || '') + '</p>';
           }
 
-          // 點擊左右露出的鄰近卡片時，也能直接平滑切換過去
           slide.addEventListener('click', function() {
             if (idx !== activeGalleryIndex && !isMouseDragging) {
               scrollToGalleryIndex(idx, false);
@@ -2337,6 +2446,11 @@
         galleryLightbox.classList.add('open');
         galleryLightbox.setAttribute('aria-hidden', 'false');
 
+        const initialItem = items[activeGalleryIndex];
+        if (initialItem && !initialItem.isPlaceholder && !audio.paused && !audio.ended) {
+          galleryPlayingUrl = initialItem.musicUrl || '';
+        }
+
         requestAnimationFrame(function() {
           scrollToGalleryIndex(activeGalleryIndex, true);
           updateGalleryActiveSlide();
@@ -2346,22 +2460,21 @@
       function closeGalleryLightbox() {
         galleryLightbox.classList.remove('open');
         galleryLightbox.setAttribute('aria-hidden', 'true');
+
+        if (galleryPlayingUrl && mainCardMusicUrl && galleryPlayingUrl !== mainCardMusicUrl) {
+          audio.pause();
+          audio.src = mainCardMusicUrl;
+          audio.currentTime = 0;
+          updateTimeDisplay();
+        }
+        galleryPlayingUrl = '';
       }
 
-      // 左右箭頭按鈕點擊
       galleryPrevBtn.addEventListener('click', function() {
         scrollToGalleryIndex(activeGalleryIndex - 1, false);
       });
 
       galleryNextBtn.addEventListener('click', function() {
-        scrollToGalleryIndex(activeGalleryIndex + 1, false);
-      });
-
-      galleryStepPrevBtn.addEventListener('click', function() {
-        scrollToGalleryIndex(activeGalleryIndex - 1, false);
-      });
-
-      galleryStepNextBtn.addEventListener('click', function() {
         scrollToGalleryIndex(activeGalleryIndex + 1, false);
       });
 
@@ -2400,7 +2513,6 @@
         }, 50);
       });
 
-      // 桌機鍵盤左右方向鍵與 Esc 關閉支援
       document.addEventListener('keydown', function(e) {
         if (!galleryLightbox.classList.contains('open')) return;
         if (e.key === 'ArrowLeft') {
@@ -2427,18 +2539,21 @@
 
       galleryListenBtn.addEventListener('click', function() {
         const selected = currentGalleryItems[activeGalleryIndex];
-        if (!selected || selected.isPlaceholder) return;
-        closeGalleryLightbox();
-        closeCollectionModal();
-        const todaySaved = loadTodayDraw();
-        const isTodayCard = todaySaved && ((todaySaved.day || todaySaved.title) === (selected.day || selected.title));
-        dailyHintNote.textContent = isTodayCard
-          ? '今日拾光已珍藏 · 明日再來抽取新籤'
-          : '正在重溫珍藏插畫 · 明日可再抽取新籤';
-        showDirectSavedCard(selected);
+        if (!selected || selected.isPlaceholder || !selected.musicUrl) return;
+
+        const isThisPlaying = !audio.paused && !audio.ended && galleryPlayingUrl === selected.musicUrl;
+        if (isThisPlaying) {
+          audio.pause();
+          updateGalleryAudioUI(selected);
+        } else {
+          playGalleryItemMusic(selected);
+        }
       });
 
       function openCollectionModal() {
+        if (!audio.paused) {
+          audio.pause();
+        }
         renderCollectionModal();
         collectionBackdrop.classList.add('open');
         collectionBackdrop.setAttribute('aria-hidden', 'false');
@@ -2458,7 +2573,7 @@
         }
       });
 
-      // ==================== 隱藏測試重置機關（連點左上角「今日拾光 · DAILY LOT」5下） ====================
+      // ==================== 隱藏測試重抽機關（連點左上角「今日拾光 · DAILY LOT」5下直接重抽） ====================
       let brandTapCount = 0;
       let brandTapTimer = null;
       secretBrandTrigger.addEventListener('click', function() {
@@ -2470,23 +2585,11 @@
 
         if (brandTapCount >= 5) {
           brandTapCount = 0;
-          resetToast.classList.add('show');
+          if (audio.src) {
+            audio.pause();
+          }
+          startOmikujiDraw(currentCardKey);
         }
-      });
-
-      cancelResetBtn.addEventListener('click', function() {
-        resetToast.classList.remove('show');
-      });
-
-      confirmResetBtn.addEventListener('click', function() {
-        resetToast.classList.remove('show');
-        try {
-          localStorage.removeItem(STORAGE_TODAY_KEY);
-        } catch (e) {}
-        if (audio.src) {
-          audio.pause();
-        }
-        prepareIdleStage();
       });
 
       // ==================== 文青木質與風鈴合成音效引擎（Web Audio API） ====================
@@ -2696,6 +2799,9 @@
       function syncAudioUI() {
         const actuallyPlaying = !audio.paused && !audio.ended;
         setPlayingState(actuallyPlaying);
+        if (galleryLightbox.classList.contains('open')) {
+          updateGalleryAudioUI(currentGalleryItems[activeGalleryIndex]);
+        }
       }
 
       function resolveFortune(rawFortune) {
@@ -2788,6 +2894,7 @@
 
         errorBanner.style.display = 'none';
         currentCardKey = (data.day || '') + '||' + (data.title || '');
+        mainCardMusicUrl = data.musicUrl || '';
 
         const fortune = resolveFortune(data.fortune);
         lotPill.textContent = lotLabel || toChineseLotNumber(data.day);
@@ -2815,7 +2922,7 @@
         cardImage.src = data.imageUrl || '';
 
         setPlayingState(false);
-        audio.src = data.musicUrl || '';
+        audio.src = mainCardMusicUrl;
         audioTime.textContent = '00:00 / 00:00';
         tryAutoPlay();
       }
@@ -2825,7 +2932,7 @@
         if (unlockRegistered) return;
         unlockRegistered = true;
         const unlockAudio = function(e) {
-          if (e && playBtn.contains(e.target)) {
+          if (e && (playBtn.contains(e.target) || galleryListenBtn.contains(e.target))) {
             unlockRegistered = false;
             document.removeEventListener('click', unlockAudio, true);
             document.removeEventListener('touchend', unlockAudio, true);
@@ -2996,7 +3103,7 @@
         drawStage.classList.remove('hidden', 'fade-out');
         omikujiSvg.classList.remove('shaking');
         drawStatusTitle.textContent = '今日拾光 · 靜候一籤';
-        drawStatusSub.textContent = '深呼吸一下，點擊下方按鈕抽取今日指引';
+        drawStatusSub.textContent = '';
         startDrawBtn.classList.remove('hidden');
       }
 
