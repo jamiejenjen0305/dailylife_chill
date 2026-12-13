@@ -2160,7 +2160,7 @@
         modalProgressFill.style.width = pct + '%';
       }
 
-      // 渲染「我的拾光收藏」4 欄插畫網格
+      // 渲染「我的拾光收藏」4 欄插畫網格（已收集的插畫依獲得順序集中排在最前面，後方緊接剩餘空白槽位）
       function renderCollectionModal() {
         updateCollectionCounters();
         const col = loadCollectionMap();
@@ -2168,27 +2168,10 @@
         const unlockedKeys = Object.keys(col);
         const totalSlots = Math.max(unlockedKeys.length, meta.total || (isApiConfigured() ? unlockedKeys.length : PREVIEW_CARDS.length));
 
-        const orderedIds = [];
-        const seen = {};
-        if (meta.catalogIds && meta.catalogIds.length > 0) {
-          meta.catalogIds.forEach(function(id) {
-            if (id && !seen[id]) {
-              seen[id] = true;
-              orderedIds.push(id);
-            }
-          });
-        }
-        unlockedKeys.forEach(function(id) {
-          if (!seen[id]) {
-            seen[id] = true;
-            orderedIds.push(id);
-          }
-        });
-
-        const unlockedList = [];
-        orderedIds.forEach(function(id) {
-          if (col[id]) unlockedList.push(col[id]);
-        });
+        // 依照收集先後順序排列已解鎖插畫
+        const unlockedList = unlockedKeys.map(function(id) {
+          return col[id];
+        }).filter(Boolean);
 
         const remainingCount = Math.max(0, totalSlots - unlockedList.length);
         const placeholderCount = Math.min(2, remainingCount);
@@ -2202,17 +2185,16 @@
 
         collectionGrid.innerHTML = '';
         for (let i = 0; i < totalSlots; i++) {
-          const slotId = orderedIds[i] || '';
-          const unlockedItem = slotId ? col[slotId] : null;
+          const unlockedItem = i < unlockedList.length ? unlockedList[i] : null;
           if (collectionFilterMode === 'unlocked' && !unlockedItem) {
             continue;
           }
 
           const slotEl = document.createElement('div');
-          const numMatch = String((unlockedItem && unlockedItem.day) || slotId || '').match(/(\d+)/);
-          const displayNum = numMatch ? numMatch[1].padStart(2, '0') : String(i + 1).padStart(2, '0');
-
           if (unlockedItem) {
+            const numMatch = String(unlockedItem.day || unlockedItem.id || '').match(/(\d+)/);
+            const displayNum = numMatch ? numMatch[1].padStart(2, '0') : String(i + 1).padStart(2, '0');
+
             slotEl.className = 'album-slot unlocked';
             slotEl.title = '點擊進入展廳欣賞「拾光 ' + displayNum + '」';
 
@@ -2228,15 +2210,16 @@
             slotEl.appendChild(img);
             slotEl.appendChild(cap);
 
-            const targetIndex = unlockedList.indexOf(unlockedItem);
+            const targetIndex = i;
             slotEl.addEventListener('click', function() {
-              openGalleryLightbox(galleryItems, Math.max(0, targetIndex), unlockedList.length);
+              openGalleryLightbox(galleryItems, targetIndex, unlockedList.length);
             });
           } else {
+            const emptyDisplayNum = String(i + 1).padStart(2, '0');
             slotEl.className = 'album-slot';
             const numSpan = document.createElement('span');
             numSpan.className = 'album-slot-num';
-            numSpan.textContent = displayNum;
+            numSpan.textContent = emptyDisplayNum;
             slotEl.appendChild(numSpan);
           }
           collectionGrid.appendChild(slotEl);
