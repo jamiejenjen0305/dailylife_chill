@@ -1875,7 +1875,6 @@
         <span>我的拾光收藏</span>
         <span class="collection-count-badge" id="footerCollectionCount">1 / 4</span>
       </button>
-      <span class="daily-hint-note" id="dailyHintNote">今日拾光已珍藏 · 明日再來抽取新籤</span>
     </div>
   </div>
 
@@ -2019,7 +2018,6 @@
       const topCollectionBtn = document.getElementById('topCollectionBtn');
       const topCollectionCount = document.getElementById('topCollectionCount');
       const footerCollectionCount = document.getElementById('footerCollectionCount');
-      const dailyHintNote = document.getElementById('dailyHintNote');
       const collectionBackdrop = document.getElementById('collectionBackdrop');
       const closeCollectionBtn = document.getElementById('closeCollectionBtn');
       const modalFractionText = document.getElementById('modalFractionText');
@@ -3067,16 +3065,36 @@
       // 當天重複感應時，直接展開今日已珍藏的籤詩（不再重複抽籤）
       function showDirectSavedCard(savedCard) {
         clearStageTimers();
-        drawStage.classList.add('hidden');
+        drawStage.classList.add('fade-out');
+        const t = setTimeout(function() {
+          drawStage.classList.add('hidden');
+          stickRevealStage.classList.remove('active', 'fade-out');
+          stickRevealStage.style.display = 'none';
+
+          const lotLabel = toChineseLotNumber(savedCard && savedCard.day);
+          omikujiCard.style.display = 'block';
+          void omikujiCard.offsetWidth;
+          omikujiCard.classList.add('revealed');
+          footerActions.classList.add('visible');
+          renderCardContent(savedCard, lotLabel);
+        }, 320);
+        stageTimers.push(t);
+      }
+
+      // 方案 B：今天已抽過時，首頁顯示提醒文字並將按鈕改為「查看今日拾光」
+      function prepareAlreadyDrawnStage() {
+        omikujiCard.classList.remove('revealed');
+        omikujiCard.style.display = 'none';
+        footerActions.classList.remove('visible');
         stickRevealStage.classList.remove('active', 'fade-out');
         stickRevealStage.style.display = 'none';
 
-        const lotLabel = toChineseLotNumber(savedCard && savedCard.day);
-        omikujiCard.style.display = 'block';
-        void omikujiCard.offsetWidth;
-        omikujiCard.classList.add('revealed');
-        footerActions.classList.add('visible');
-        renderCardContent(savedCard, lotLabel);
+        drawStage.classList.remove('hidden', 'fade-out');
+        omikujiSvg.classList.remove('shaking');
+        drawStatusTitle.textContent = '今日已抽過籤 · 明日再抽';
+        drawStatusSub.textContent = '今日專屬指引已為你留存';
+        startDrawBtn.textContent = '查看今日拾光';
+        startDrawBtn.classList.remove('hidden');
       }
 
       function prepareIdleStage() {
@@ -3090,6 +3108,7 @@
         omikujiSvg.classList.remove('shaking');
         drawStatusTitle.textContent = '今日拾光 · 靜候一籤';
         drawStatusSub.textContent = '';
+        startDrawBtn.textContent = '開始抽籤';
         startDrawBtn.classList.remove('hidden');
       }
 
@@ -3107,17 +3126,22 @@
         } else {
           audio.muted = false;
         }
-        startOmikujiDraw('');
+
+        const existingToday = loadTodayDraw();
+        if (existingToday) {
+          showDirectSavedCard(existingToday);
+        } else {
+          startOmikujiDraw('');
+        }
       });
 
       initWaveformBars();
       updateCollectionCounters();
 
-      // 啟動時檢查今天是否已經抽過籤：若已抽過則直接展示今日珍藏，否則進入搖籤待機畫面
+      // 啟動時檢查今天是否已經抽過籤：若已抽過則進入首頁已抽提醒模式，否則進入搖籤待機畫面
       const savedToday = loadTodayDraw();
       if (savedToday) {
-        dailyHintNote.textContent = '今日拾光已珍藏 · 明日再來抽取新籤';
-        showDirectSavedCard(savedToday);
+        prepareAlreadyDrawnStage();
       } else {
         prepareIdleStage();
       }
