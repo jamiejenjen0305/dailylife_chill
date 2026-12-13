@@ -2555,8 +2555,7 @@
           closeCollectionModal();
         }
       });
-
-      // ==================== 隱藏測試重抽機關（連點左上角「今日拾光 · DAILY LOT」5下回到開始抽籤） ====================
+      // ==================== 隱藏測試重置機關（連點左上角「今日拾光 · DAILY LOT」5下清除今日紀錄並回到開始抽籤） ====================
       let brandTapCount = 0;
       let brandTapTimer = null;
       secretBrandTrigger.addEventListener('click', function() {
@@ -2574,6 +2573,7 @@
           if (audio.src) {
             audio.pause();
           }
+          playClickWoodSfx();
           prepareIdleStage();
         }
       });
