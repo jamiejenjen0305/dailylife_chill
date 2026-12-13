@@ -2573,7 +2573,7 @@
         }
       });
 
-      // ==================== 隱藏測試重抽機關（連點左上角「今日拾光 · DAILY LOT」5下直接重抽） ====================
+      // ==================== 隱藏測試重抽機關（連點左上角「今日拾光 · DAILY LOT」5下回到開始抽籤） ====================
       let brandTapCount = 0;
       let brandTapTimer = null;
       secretBrandTrigger.addEventListener('click', function() {
@@ -2585,10 +2585,13 @@
 
         if (brandTapCount >= 5) {
           brandTapCount = 0;
+          try {
+            localStorage.removeItem(STORAGE_TODAY_KEY);
+          } catch (e) {}
           if (audio.src) {
             audio.pause();
           }
-          startOmikujiDraw(currentCardKey);
+          prepareIdleStage();
         }
       });
 
