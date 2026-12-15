@@ -23,11 +23,19 @@
       --shadow-card: 0 18px 44px rgba(43, 38, 35, 0.08);
     }
 
+    html {
+      -webkit-text-size-adjust: 100%;
+      -moz-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
     }
 
     body {
@@ -72,9 +80,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       padding: 0 6px 8px;
       font-size: 10.5px;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.14em;
       color: var(--ink-muted);
     }
 
@@ -87,6 +96,8 @@
       color: var(--ink-secondary);
       cursor: pointer;
       user-select: none;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .brand-dot {
@@ -109,12 +120,12 @@
       background-repeat: no-repeat;
       border: 1px solid rgba(78, 97, 81, 0.22);
       border-radius: 26px;
-      padding: 32px 22px 32px;
+      padding: 168px 22px 44px;
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       text-align: center;
       position: relative;
       overflow: hidden;
@@ -146,7 +157,7 @@
       height: 240px;
       border-radius: 50%;
       background: radial-gradient(circle, rgba(255, 249, 226, 0.72) 0%, rgba(243, 146, 55, 0.12) 52%, transparent 75%);
-      top: 43%;
+      top: 51%;
       left: 50%;
       transform: translate(-50%, -50%);
       animation: haloPulse 3.6s ease-in-out infinite;
@@ -170,9 +181,10 @@
       padding: 5px 15px;
       border-radius: 999px;
       border: 1px solid rgba(78, 97, 81, 0.16);
-      margin-bottom: 18px;
+      margin-bottom: 12px;
       position: relative;
       z-index: 3;
+      white-space: nowrap;
     }
 
     .omikuji-box-wrap {
@@ -182,7 +194,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 0 14px;
+      margin: 0 0 8px;
       z-index: 3;
     }
 
@@ -379,6 +391,7 @@
       letter-spacing: 0.2em;
       padding-right: calc(34px - 0.2em);
       cursor: pointer;
+      white-space: nowrap;
       box-shadow: 0 8px 22px rgba(184, 77, 20, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       transition: transform 0.22s ease, box-shadow 0.25s ease, opacity 0.3s ease;
       animation: btnBreath 2.8s ease-in-out infinite;
@@ -663,6 +676,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       padding-bottom: 8px;
       margin-bottom: 10px;
       border-bottom: 1px dashed rgba(43, 38, 35, 0.16);
@@ -672,12 +686,15 @@
       display: flex;
       flex-direction: column;
       gap: 3px;
+      min-width: 0;
+      flex: 1;
     }
 
     .title-lot-row {
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: nowrap;
     }
 
     .header-label {
@@ -686,6 +703,8 @@
       font-weight: 700;
       letter-spacing: 0.16em;
       color: var(--ink-primary);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .lot-pill {
@@ -697,18 +716,23 @@
       background: var(--warm-orange-soft);
       padding: 1px 8px;
       border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .date-stamp {
       font-size: 11.5px;
       letter-spacing: 0.12em;
       color: var(--ink-muted);
+      white-space: nowrap;
     }
 
     /* 右上角：無框暖橘色系大字 ＋ 微光流轉與輕浮動畫 */
     .fortune-display {
       position: relative;
       display: inline-block;
+      flex-shrink: 0;
+      white-space: nowrap;
       font-family: 'Noto Serif TC', serif;
       font-size: 30px;
       font-weight: 900;
@@ -949,6 +973,8 @@
       font-variant-numeric: tabular-nums;
       color: var(--ink-muted);
       font-size: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .waveform-bars {
@@ -974,7 +1000,7 @@
       background-color: var(--warm-orange);
     }
 
-    /* 底部操作區：每日珍藏提示 + 我的拾光收藏入口 */
+    /* 底部操作區：我的拾光收藏入口 */
     .footer-actions {
       margin-top: 10px;
       margin-bottom: 4px;
@@ -1003,6 +1029,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      white-space: nowrap;
       box-shadow: 0 4px 14px rgba(43, 38, 35, 0.05);
       transition: all 0.25s ease;
     }
@@ -1020,6 +1047,7 @@
       stroke: var(--warm-orange);
       fill: none;
       stroke-width: 1.8;
+      flex-shrink: 0;
     }
 
     .collection-count-badge {
@@ -1031,12 +1059,7 @@
       padding: 1px 8px;
       border-radius: 999px;
       letter-spacing: 0.05em;
-    }
-
-    .daily-hint-note {
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      color: var(--ink-muted);
+      white-space: nowrap;
     }
 
     /* 待機畫面右上角也可開啟收藏冊 */
@@ -1048,11 +1071,13 @@
       border-radius: 999px;
       font-family: 'Noto Serif TC', serif;
       font-size: 10.5px;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: all 0.2s ease;
     }
 
@@ -1126,12 +1151,14 @@
       font-weight: 700;
       letter-spacing: 0.1em;
       color: var(--ink-primary);
+      white-space: nowrap;
     }
 
     .collection-header-right {
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
     }
 
     .collection-fraction {
@@ -1140,6 +1167,7 @@
       font-weight: 700;
       color: var(--warm-orange);
       letter-spacing: 0.06em;
+      white-space: nowrap;
     }
 
     .modal-close-btn {
@@ -1155,6 +1183,7 @@
       justify-content: center;
       font-size: 14px;
       line-height: 1;
+      flex-shrink: 0;
     }
 
     .collection-subtitle {
@@ -1210,6 +1239,7 @@
       border-radius: 999px;
       cursor: pointer;
       letter-spacing: 0.04em;
+      white-space: nowrap;
       transition: all 0.2s ease;
     }
 
@@ -1275,6 +1305,13 @@
       object-fit: cover;
       display: block;
       flex-shrink: 0;
+      background-color: #EAE3D6;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .album-slot.unlocked img.thumb-ready {
+      opacity: 1;
     }
 
     .album-slot-caption {
@@ -1290,6 +1327,7 @@
       color: var(--ink-primary);
       background: #FCF9F2;
       letter-spacing: 0.06em;
+      white-space: nowrap;
     }
 
     .album-slot-num {
@@ -1333,6 +1371,7 @@
       font-size: 13px;
       letter-spacing: 0.16em;
       color: #E6DDD0;
+      white-space: nowrap;
     }
 
     .gallery-close-btn {
@@ -1347,6 +1386,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     /* 橫向滑動軌道：中央完整呈現，左右微露鄰近畫框 */
@@ -1564,6 +1604,7 @@
       font-weight: 600;
       color: var(--warm-orange);
       letter-spacing: 0.12em;
+      white-space: nowrap;
     }
 
     .gallery-slide-fortune {
@@ -1572,6 +1613,7 @@
       font-weight: 700;
       color: var(--warm-orange-deep);
       letter-spacing: 0.1em;
+      white-space: nowrap;
     }
 
     .gallery-slide-title {
@@ -1625,6 +1667,7 @@
       justify-content: center;
       gap: 10px;
       min-width: 224px;
+      white-space: nowrap;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
       transition: transform 0.2s ease, opacity 0.25s ease, box-shadow 0.25s ease;
     }
@@ -1689,6 +1732,31 @@
       text-align: center;
     }
   </style>
+  <script>
+    // 偵測手機系統/LINE WebView 是否強制放大網頁字級，若放大超過正常比例則自動等比例微縮補償
+    (function() {
+      function calibrateSystemFontScale() {
+        if (!document.body) return;
+        var probe = document.createElement('div');
+        probe.style.cssText = 'position:absolute;visibility:hidden;font-size:16px;line-height:1;padding:0;margin:0;border:0;';
+        probe.textContent = 'M';
+        document.body.appendChild(probe);
+        var renderedSize = parseFloat(window.getComputedStyle(probe).fontSize) || 16;
+        document.body.removeChild(probe);
+
+        var scaleRatio = renderedSize / 16;
+        if (scaleRatio > 1.08) {
+          var compensatedZoom = Math.max(0.68, Math.min(1, 1 / scaleRatio));
+          document.documentElement.style.zoom = compensatedZoom.toFixed(3);
+        }
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', calibrateSystemFontScale);
+      } else {
+        calibrateSystemFontScale();
+      }
+    })();
+  </script>
 </head>
 <body>
   <div class="container">
@@ -1946,6 +2014,7 @@
       const STORAGE_TODAY_KEY = 'daily_lot_today_record_v1';
       const STORAGE_COLLECTION_KEY = 'daily_lot_collection_v1';
       const STORAGE_META_KEY = 'daily_lot_catalog_meta_v1';
+      const STORAGE_THUMBS_KEY = 'daily_lot_thumbs_cache_v1';
 
       // 依大吉、中吉、小吉、普普設定專屬標籤語氣
       const FORTUNE_KICKER = {
@@ -2158,9 +2227,133 @@
         modalProgressFill.style.width = pct + '%';
       }
 
+      // ==================== 圖鑑縮圖本地快取與併發節流載入引擎（解決多圖同時下載卡頓） ====================
+      let thumbCacheMap = null;
+      let thumbSaveTimer = null;
+      const thumbQueue = [];
+      let activeThumbWorkers = 0;
+      const MAX_CONCURRENT_THUMBS = 4;
+
+      function getThumbCache() {
+        if (thumbCacheMap) return thumbCacheMap;
+        try {
+          const raw = localStorage.getItem(STORAGE_THUMBS_KEY);
+          thumbCacheMap = raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          thumbCacheMap = {};
+        }
+        return thumbCacheMap;
+      }
+
+      function scheduleSaveThumbCache() {
+        clearTimeout(thumbSaveTimer);
+        thumbSaveTimer = setTimeout(function() {
+          if (!thumbCacheMap) return;
+          try {
+            localStorage.setItem(STORAGE_THUMBS_KEY, JSON.stringify(thumbCacheMap));
+          } catch (e) {
+            // 若瀏覽器儲存空間已滿，保留最晚加入的 60 張縮圖後重試
+            try {
+              const keys = Object.keys(thumbCacheMap);
+              if (keys.length > 60) {
+                const trimmed = {};
+                keys.slice(keys.length - 60).forEach(function(k) {
+                  trimmed[k] = thumbCacheMap[k];
+                });
+                thumbCacheMap = trimmed;
+                localStorage.setItem(STORAGE_THUMBS_KEY, JSON.stringify(thumbCacheMap));
+              }
+            } catch (e2) {}
+          }
+        }, 450);
+      }
+
+      function createCompressedThumb(sourceUrl, callback) {
+        const loader = new Image();
+        loader.crossOrigin = 'anonymous';
+        loader.decoding = 'async';
+        loader.onload = function() {
+          try {
+            const size = 180;
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            const sw = loader.naturalWidth || size;
+            const sh = loader.naturalHeight || size;
+            const minSide = Math.min(sw, sh);
+            const sx = (sw - minSide) / 2;
+            const sy = (sh - minSide) / 2;
+            ctx.drawImage(loader, sx, sy, minSide, minSide, 0, 0, size, size);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.76);
+            callback(dataUrl);
+          } catch (err) {
+            callback(sourceUrl);
+          }
+        };
+        loader.onerror = function() {
+          callback(sourceUrl);
+        };
+        loader.src = sourceUrl;
+      }
+
+      function pumpThumbQueue() {
+        while (activeThumbWorkers < MAX_CONCURRENT_THUMBS && thumbQueue.length > 0) {
+          const task = thumbQueue.shift();
+          if (!task || !task.imgEl.isConnected) continue;
+
+          const cache = getThumbCache();
+          if (cache[task.cacheKey]) {
+            task.imgEl.src = cache[task.cacheKey];
+            task.imgEl.classList.add('thumb-ready');
+            continue;
+          }
+
+          activeThumbWorkers += 1;
+          (function(currentTask) {
+            createCompressedThumb(currentTask.url, function(resultSrc) {
+              activeThumbWorkers -= 1;
+              if (resultSrc && resultSrc.indexOf('data:image/') === 0) {
+                const c = getThumbCache();
+                c[currentTask.cacheKey] = resultSrc;
+                scheduleSaveThumbCache();
+              }
+              if (currentTask.imgEl.isConnected) {
+                currentTask.imgEl.onload = function() {
+                  currentTask.imgEl.classList.add('thumb-ready');
+                };
+                currentTask.imgEl.src = resultSrc;
+                if (currentTask.imgEl.complete) {
+                  currentTask.imgEl.classList.add('thumb-ready');
+                }
+              }
+              pumpThumbQueue();
+            });
+          })(task);
+        }
+      }
+
+      function assignOptimizedThumb(imgEl, itemId, imageUrl) {
+        if (!imageUrl) return;
+        const cacheKey = (itemId || '') + '::' + imageUrl;
+        const cache = getThumbCache();
+        if (cache[cacheKey]) {
+          imgEl.src = cache[cacheKey];
+          imgEl.classList.add('thumb-ready');
+          return;
+        }
+        thumbQueue.push({
+          imgEl: imgEl,
+          cacheKey: cacheKey,
+          url: imageUrl
+        });
+        pumpThumbQueue();
+      }
+
       // 渲染「我的拾光收藏」4 欄插畫網格（已收集的插畫依獲得順序集中排在最前面，後方緊接剩餘空白槽位）
       function renderCollectionModal() {
         updateCollectionCounters();
+        thumbQueue.length = 0;
         const col = loadCollectionMap();
         const meta = loadCatalogMeta();
         const unlockedKeys = Object.keys(col);
@@ -2197,9 +2390,8 @@
             slotEl.title = '點擊進入展廳欣賞「拾光 ' + displayNum + '」';
 
             const img = document.createElement('img');
-            img.src = unlockedItem.imageUrl || '';
             img.alt = '拾光 ' + displayNum;
-            img.loading = 'lazy';
+            img.decoding = 'async';
 
             const cap = document.createElement('div');
             cap.className = 'album-slot-caption';
@@ -2207,6 +2399,7 @@
 
             slotEl.appendChild(img);
             slotEl.appendChild(cap);
+            assignOptimizedThumb(img, unlockedItem.id || unlockedItem.day, unlockedItem.imageUrl || '');
 
             const targetIndex = i;
             slotEl.addEventListener('click', function() {
@@ -2553,6 +2746,7 @@
           closeCollectionModal();
         }
       });
+
       // ==================== 隱藏測試重置機關（連點左上角「今日拾光 · DAILY LOT」5下清除今日紀錄並回到開始抽籤） ====================
       let brandTapCount = 0;
       let brandTapTimer = null;
